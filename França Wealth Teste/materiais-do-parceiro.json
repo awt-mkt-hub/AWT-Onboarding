@@ -1,0 +1,22 @@
+{
+  "escritorio": "França Wealth Teste",
+  "slug": "franca-wealth-teste",
+  "materiais": {
+    "cartao": {
+      "acao": "criar"
+    },
+    "logo": {
+      "acao": "criar"
+    },
+    "site": {
+      "acao": "criar"
+    },
+    "timbrado": {
+      "acao": "criar"
+    }
+  },
+  "foto": {
+    "enviada": true,
+    "tratamento": "ia"
+  }
+}
