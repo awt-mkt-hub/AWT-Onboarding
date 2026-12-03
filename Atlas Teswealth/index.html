@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas Teswealth — Planejamento Patrimonial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #0D7A5F;
+  --green-dark: #0a5e49;
+  --green-deeper: #07422f;
+  --hero-bg: #071c15;
+  --hero-bg-2: #0d2b20;
+  --white: #ffffff;
+  --off-white: #f7f9f8;
+  --light-gray: #f2f4f3;
+  --text-dark: #111810;
+  --text-mid: #3a4a42;
+  --text-muted: #6b7c73;
+  --gold-line: rgba(13,122,95,0.25);
+  --border-light: rgba(13,122,95,0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(7, 28, 21, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(13,122,95,0.18);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav-logo svg {
+  width: 160px;
+  height: 45px;
+}
+
+.nav-logo svg text[fill="#0D7A5F"] {
+  fill: #ffffff;
+}
+
+.nav-logo-white circle,
+.nav-logo-white ellipse,
+.nav-logo-white line,
+.nav-logo-white polygon {
+  stroke: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.nav-cta {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white) !important;
+  background: var(--green);
+  padding: 0.65rem 1.5rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover {
+  background: var(--green-dark) !important;
+  color: var(--white) !important;
+}
+
+/* ===================== HERO ===================== */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(145deg, var(--hero-bg) 0%, var(--hero-bg-2) 55%, #0d2a1e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-geo-1 {
+  position: absolute;
+  right: -60px;
+  top: 60px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(13,122,95,0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-geo-2 {
+  position: absolute;
+  right: 40px;
+  top: 140px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(13,122,95,0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-geo-3 {
+  position: absolute;
+  right: 120px;
+  top: 220px;
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(13,122,95,0.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-line-v {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, var(--green) 40%, var(--green) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 6rem;
+}
+
+.hero-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--green);
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--white);
+  max-width: 680px;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: #3ecda7;
+}
+
+.hero-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 2.75rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.btn-primary {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: var(--green);
+  padding: 0.95rem 2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--green);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.btn-outline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.85);
+  background: transparent;
+  padding: 0.95rem 2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255,255,255,0.7);
+  color: var(--white);
+}
+
+.hero-disclaimer {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.4);
+  max-width: 640px;
+  line-height: 1.65;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===================== TRUST BAR ===================== */
+#trust-bar {
+  background: var(--white);
+  border-top: 3px solid var(--green);
+  border-bottom: 1px solid #e8eeeb;
+  padding: 2.25rem 2.5rem;
+}
+
+.trust-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.trust-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trust-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: 0.02em;
+}
+
+.trust-divider {
+  width: 1px;
+  height: 32px;
+  background: #d8e3de;
+}
+
+/* ===================== SECTION LABEL ===================== */
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.5rem;
+}
+
+/* ===================== ESPECIALIDADES ===================== */
+#especialidades {
+  background: var(--white);
+  padding: 6rem 2.5rem;
+}
+
+.especialidades-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.especialidades-header {
+  margin-bottom: 3.5rem;
+}
+
+.especialidades-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+  max-width: 520px;
+}
+
+.especialidades-headline em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.especialidades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.espec-card {
+  background: var(--white);
+  border: 1px solid #dde8e4;
+  border-radius: 2px;
+  padding: 2.25rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.espec-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--green);
+}
+
+.espec-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgba(13,122,95,0.10);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+.espec-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.espec-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ===================== SOBRE ===================== */
+#sobre {
+  background: var(--light-gray);
+  padding: 6rem 2.5rem;
+}
+
+.sobre-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.sobre-left {
+  position: relative;
+}
+
+.sobre-visual {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sobre-visual-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.sobre-visual-circle-1 {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(13,122,95,0.3);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sobre-visual-circle-2 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(13,122,95,0.15);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sobre-visual-circle-3 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(13,122,95,0.08);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sobre-visual-logo {
+  position: relative;
+  z-index: 3;
+}
+
+.sobre-accent-tag {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  background: var(--green);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.25rem 1.5rem;
+  border-radius: 2px;
+  z-index: 10;
+  line-height: 1.6;
+}
+
+.sobre-right {}
+
+.sobre-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+}
+
+.sobre-headline em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.sobre-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.valor-item {
+  background: var(--white);
+  border: 1px solid #dde8e4;
+  border-radius: 2px;
+  padding: 1.25rem 1.25rem;
+  border-left: 3px solid var(--green);
+}
+
+.valor-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.4rem;
+}
+
+.valor-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  line-height: 1.55;
+}
+
+/* ===================== PROCESSO ===================== */
+#processo {
+  background: var(--white);
+  padding: 6rem 2.5rem;
+}
+
+.processo-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.processo-header {
+  margin-bottom: 3.5rem;
+}
+
+.processo-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+  max-width: 480px;
+}
+
+.processo-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+  position: relative;
+}
+
+.processo-steps::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  right: 2rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--green), rgba(13,122,95,0.1));
+}
+
+.step-item {
+  padding: 0 1.5rem 2rem 0;
+  position: relative;
+  padding-top: 4.5rem;
+}
+
+.step-dot {
+  position: absolute;
+  top: calc(2rem - 7px);
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--green);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 3px var(--green);
+}
+
+.step-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.step-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.step-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ===================== CTA FINAL ===================== */
+#cta-final {
+  background: linear-gradient(145deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+  padding: 7rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-geo-1 {
+  position: absolute;
+  left: -80px;
+  bottom: -80px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(13,122,95,0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-geo-2 {
+  position: absolute;
+  left: -20px;
+  bottom: -20px;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(13,122,95,0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cta-eyebrow::before,
+.cta-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--green);
+}
+
+.cta-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.cta-headline em {
+  font-style: italic;
+  color: #3ecda7;
+}
+
+.cta-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 2.75rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-cta-primary {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  background: var(--green);
+  padding: 1rem 2.25rem;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid var(--green);
+  transition: background 0.2s;
+}
+
+.btn-cta-primary:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.btn-cta-outline {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255,255,255,0.8);
+  background: transparent;
+  padding: 1rem 2.25rem;
+  border-radius: 2px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid rgba(255,255,255,0.25);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-cta-outline:hover {
+  border-color: rgba(255,255,255,0.65);
+  color: var(--white);
+}
+
+/* ===================== CONTATO ===================== */
+#contato {
+  background: var(--off-white);
+  padding: 6rem 2.5rem;
+}
+
+.contato-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.contato-left {}
+
+.contato-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+}
+
+.contato-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.contato-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.channel-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--green);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.channel-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.channel-info {}
+
+.channel-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.15rem;
+}
+
+.channel-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.channel-value a {
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.channel-value a:hover {
+  color: var(--green);
+}
+
+.contato-right {}
+
+.contato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+
+.form-input,
+.form-textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: var(--white);
+  border: 1px solid #c8d8d2;
+  border-radius: 2px;
+  padding: 0.85rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--green);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-submit {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  background: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 2px;
+  padding: 0.95rem 2rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.form-submit:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--hero-bg);
+  padding: 4rem 2.5rem 2rem;
+  border-top: 1px solid rgba(13,122,95,0.2);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 2.5rem;
+}
+
+.footer-brand {}
+
+.footer-brand-logo {
+  margin-bottom: 1.25rem;
+}
+
+.footer-brand-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.75;
+  max-width: 320px;
+}
+
+.footer-col-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: rgba(255,255,255,0.9);
+}
+
+.footer-contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-contact-item {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+
+.footer-contact-item a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-contact-item a:hover {
+  color: rgba(255,255,255,0.9);
+}
+
+.footer-disclaimer {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.75;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 1.5rem;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copyright {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.footer-awt {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.08em;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 900px) {
+  .sobre-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .sobre-left {
+    max-width: 420px;
+  }
+
+  .contato-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .processo-steps::before {
+    display: none;
+  }
+
+  .step-item {
+    padding-top: 1rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(13,122,95,0.2);
+  }
+
+  .step-dot {
+    top: 1rem;
+    left: -8px;
+  }
+
+  .hero-geo-1,
+  .hero-geo-2,
+  .hero-geo-3 {
+    right: -120px;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 1rem 1.25rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  #hero {
+    padding: 0 1.25rem;
+  }
+
+  .hero-inner {
+    padding-top: 5rem;
+  }
+
+  #trust-bar {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .trust-inner {
+    gap: 1.5rem;
+  }
+
+  .trust-divider {
+    display: none;
+  }
+
+  #especialidades,
+  #sobre,
+  #processo,
+  #contato {
+    padding: 4rem 1.25rem;
+  }
+
+  #cta-final {
+    padding: 5rem 1.25rem;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  footer {
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .valores-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-geo-1,
+  .hero-geo-2,
+  .hero-geo-3 {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="200" height="56">
+      <defs>
+        <linearGradient id="iconGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#3ecda7;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#0D7A5F;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <circle cx="45" cy="45" r="28" fill="none" stroke="url(#iconGradNav)" stroke-width="2.2"/>
+      <ellipse cx="45" cy="45" rx="28" ry="10" fill="none" stroke="url(#iconGradNav)" stroke-width="1.5"/>
+      <ellipse cx="45" cy="45" rx="10" ry="28" fill="none" stroke="url(#iconGradNav)" stroke-width="1.5"/>
+      <line x1="17" y1="45" x2="73" y2="45" stroke="url(#iconGradNav)" stroke-width="1.2" opacity="0.5"/>
+      <circle cx="45" cy="45" r="2.5" fill="#3ecda7"/>
+      <polygon points="45,10 56,28 34,28" fill="#3ecda7" opacity="0.18"/>
+      <text x="88" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="1.5">Atlas</text>
+      <line x1="88" y1="60" x2="308" y2="60" stroke="#ffffff" stroke-width="0.6" opacity="0.25"/>
+      <text x="90" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="400" fill="#ffffff" letter-spacing="5.5" opacity="0.65">TESWEALTH</text>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#processo">Como Atuamos</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="https://wa.me/5511989667904" class="nav-cta">Agende uma Conversa</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-geo-1"></div>
+  <div class="hero-geo-2"></div>
+  <div class="hero-geo-3"></div>
+  <div class="hero-line-v"></div>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Multi Family Office Independente</p>
+
+    <h1 class="hero-headline">
+      Seu patrimônio organizado com<br>
+      uma única <em>estratégia de planejamento.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Estruturamos, planejamos e acompanhamos o patrimônio de famílias e empreendedores — com independência, clareza e zero conflito de interesses.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="https://wa.me/5511989667904" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2.98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Converse sobre seu planejamento
+      </a>
+      <a href="#especialidades" class="btn-outline">
+        Conheça nossa atuação
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="hero-disclaimer">
+      Atlas Teswealth integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
+    </p>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section id="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <span class="trust-text">Independência total de vínculos bancários</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <span class="trust-text">Uma única estratégia de planejamento para toda a família</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <span class="trust-text">Visão consolidada do patrimônio em tempo real</span>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="especialidades-inner">
+    <div class="especialidades-header">
+      <p class="section-label">——— Especialidades</p>
+      <h2 class="especialidades-headline">
+        Estruturas planejadas para cada<br>
+        <em>dimensão do seu patrimônio.</em>
+      </h2>
+    </div>
+
+    <div class="especialidades-grid">
+
+      <div class="espec-card">
+        <div class="espec-number">01</div>
+        <h3 class="espec-title">Renda Fixa</h3>
+        <p class="espec-desc">
+          Mapeamos e consolidamos as posições em renda fixa, estruturando portfólios alinhados ao horizonte de liquidez e ao perfil de cada família — sem pressão de produto.
+        </p>
+      </div>
+
+      <div class="espec-card">
+        <div class="espec-number">02</div>
+        <h3 class="espec-title">Sucessório &amp; Holding</h3>
+        <p class="espec-desc">
+          Planejamos a transferência ordenada de patrimônio entre gerações, estruturando holdings familiares e acordos de quotistas para garantir continuidade e proteção.
+        </p>
+      </div>
+
+      <div class="espec-card">
+        <div class="espec-number">03</div>
+        <h3 class="espec-title">Private Equity</h3>
+        <p class="espec-desc">
+          Conectamos famílias a oportunidades de participação em empresas privadas, acompanhando cada etapa da estruturação com análise independente e criteriosa.
+        </p>
+      </div>
+
+      <div class="espec-card">
+        <div class="espec-number">04</div>
+        <h3 class="espec-title">Planejamento Patrimonial Global</h3>
+        <p class="espec-desc">
+          Organizamos o patrimônio de forma abrangente — nacional e internacional — construindo uma visão unificada que simplifica a tomada de decisão.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-inner">
+
+    <div class="sobre-left">
+      <div class="sobre-visual">
+        <div class="sobre-visual-circle-1"></div>
+        <div class="sobre-visual-circle-2"></div>
+        <div class="sobre-visual-circle-3"></div>
+        <div class="sobre-visual-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="200" height="56">
+            <defs>
+              <linearGradient id="iconGradSobre" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3ecda7;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#0D7A5F;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <circle cx="45" cy="45" r="28" fill="none" stroke="url(#iconGradSobre)" stroke-width="2.2"/>
+            <ellipse cx="45" cy="45" rx="28" ry="10" fill="none" stroke="url(#iconGradSobre)" stroke-width="1.5"/>
+            <ellipse cx="45" cy="45" rx="10" ry="28" fill="none" stroke="url(#iconGradSobre)" stroke-width="1.5"/>
+            <line x1="17" y1="45" x2="73" y2="45" stroke="url(#iconGradSobre)" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="45" cy="45" r="2.5" fill="#3ecda7"/>
+            <polygon points="45,10 56,28 34,28" fill="#3ecda7" opacity="0.18"/>
+            <text x="88" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="1.5">Atlas</text>
+            <line x1="88" y1="60" x2="308" y2="60" stroke="#ffffff" stroke-width="0.6" opacity="0.25"/>
+            <text x="90" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="400" fill="#ffffff" letter-spacing="5.5" opacity="0.65">TESWEALTH</text>
+          </svg>
+        </div>
+      </div>
+      <div class="sobre-accent-tag">
+        Multi Family Office<br>
+        Independente · AWT Group
+      </div>
+    </div>
+
+    <div class="sobre-right">
+      <p class="section-label">——— Sobre Nós</p>
+      <h2 class="sobre-headline">
+        Independência é a base de<br>
+        toda <em>recomendação honesta.</em>
+      </h2>
+      <p class="sobre-text">
+        A Atlas Teswealth foi construída com um único propósito: organizar o patrimônio das famílias que atendemos com a mesma dedicação com que tratamos o nosso próprio. Não carregamos vínculos com bancos, corretoras ou produtos financeiros — nossa lealdade é exclusiva ao cliente.
+      </p>
+      <p class="sobre-text">
+        Integramos o ecossistema AWT Group, o que nos permite estruturar soluções sofisticadas com respaldo regulatório e operacional de alto padrão, mantendo a agilidade e a proximidade de um escritório boutique.
+      </p>
+
+      <div class="valores-grid">
+        <div class="valor-item">
+          <div class="valor-title">Independência</div>
+          <div class="valor-text">Sem conflito de interesses em nenhuma recomendação.</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-title">Clareza</div>
+          <div class="valor-text">Comunicação direta, sem jargão nem opacidade.</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-title">Continuidade</div>
+          <div class="valor-text">Planejamento construído para durar gerações.</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-title">Proximidade</div>
+          <div class="valor-text">Atendimento dedicado, não delegado a equipes.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="processo-inner">
+    <div class="processo-header">
+      <p class="section-label">——— Como Atuamos</p>
+      <h2 class="processo-headline">
+        Uma única estratégia de planejamento,<br>
+        do diagnóstico à execução.
+      </h2>
+    </div>
+
+    <div class="processo-steps">
+
+      <div class="step-item">
+        <div class="step-dot"></div>
+        <div class="step-num">Etapa 01</div>
+        <h3 class="step-title">Diagnóstico Patrimonial</h3>
+        <p class="step-desc">Mapeamos toda a estrutura atual — ativos, passivos, obrigações societárias e exposições — antes de qualquer recomendação.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot"></div>
+        <div class="step-num">Etapa 02</div>
+        <h3 class="step-title">Estruturação do Plano</h3>
+        <p class="step-desc">Organizamos uma estratégia integrada que considera liquidez, tributação, sucessão e objetivos de longo prazo da família.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot"></div>
+        <div class="step-num">Etapa 03</div>
+        <h3 class="step-title">Execução &amp; Conexão</h3>
+        <p class="step-desc">Conectamos o cliente às melhores estruturas e prestadores especializados, sem depender de um único provedor.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot"></div>
+        <div class="step-num">Etapa 04</div>
+        <h3 class="step-title">Acompanhamento Contínuo</h3>
+        <p class="step-desc">Revisamos e consolidamos o planejamento regularmente, acompanhando mudanças de vida, legislação e mercado.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-geo-1"></div>
+  <div class="cta-geo-2"></div>
+  <div class="cta-inner">
+    <p class="cta-eyebrow">Próximo Passo</p>
+    <h2 class="cta-headline">
+      Organize seu patrimônio com<br>
+      quem atua do seu <em>lado.</em>
+    </h2>
+    <p class="cta-sub">
+      Uma conversa sem compromisso para entendermos sua situação e apresentarmos como podemos simplificar e estruturar seu planejamento patrimonial.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/5511989667904" class="btn-cta-primary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2.98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Dê o próximo passo
+      </a>
+      <a href="mailto:teste@testeteste.com" class="btn-cta-outline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Enviar um e-mail
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-inner">
+
+    <div class="contato-left">
+      <p class="section-label">——— Contato</p>
+      <h2 class="contato-headline">
+        Agende uma conversa sobre seu planejamento.
+      </h2>
+      <p class="contato-text">
+        Estamos disponíveis para uma primeira conversa sem compromisso. Fale diretamente com nosso time por WhatsApp ou e-mail.
+      </p>
+      <div class="contato-channels">
+        <div class="channel-item">
+          <div class="channel-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2.98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10.09a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">WhatsApp</div>
+            <div class="channel-value">
+              <a href="https://wa.me/5511989667904" target="_blank" rel="noopener">+55 (11) 98966-7904</a>
+            </div>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">E-mail</div>
+            <div class="channel-value">
+              <a href="mailto:teste@testeteste.com">teste@testeteste.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contato-right">
+      <form class="contato-form" action="mailto:teste@testeteste.com" method="post" enctype="text/plain">
+        <div class="form-group">
+          <label class="form-label" for="nome">Nome completo</label>
+          <input class="form-input" type="text" id="nome" name="nome" placeholder="Como prefere ser chamado?">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="telefone">Telefone / WhatsApp</label>
+          <input class="form-input" type="tel" id="telefone" name="telefone" placeholder="+55 (11) 00000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mensagem">Como podemos ajudar?</label>
+          <textarea class="form-textarea" id="mensagem" name="mensagem" placeholder="Descreva brevemente o que gostaria de organizar ou planejar…"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Agende uma conversa</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="180" height="51">
+            <defs>
+              <linearGradient id="iconGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#3ecda7;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#0D7A5F;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+            <circle cx="45" cy="45" r="28" fill="none" stroke="url(#iconGradFooter)" stroke-width="2.2"/>
+            <ellipse cx="45" cy="45" rx="28" ry="10" fill="none" stroke="url(#iconGradFooter)" stroke-width="1.5"/>
+            <ellipse cx="45" cy="45" rx="10" ry="28" fill="none" stroke="url(#iconGradFooter)" stroke-width="1.5"/>
+            <line x1="17" y1="45" x2="73" y2="45" stroke="url(#iconGradFooter)" stroke-width="1.2" opacity="0.5"/>
+            <circle cx="45" cy="45" r="2.5" fill="#3ecda7"/>
+            <polygon points="45,10 56,28 34,28" fill="#3ecda7" opacity="0.18"/>
+            <text x="88" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="1.5">Atlas</text>
+            <line x1="88" y1="60" x2="308" y2="60" stroke="#ffffff" stroke-width="0.6" opacity="0.25"/>
+            <text x="90" y="76" font-family="Georgia, 'Times New
