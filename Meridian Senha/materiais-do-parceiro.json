@@ -1,0 +1,22 @@
+{
+  "escritorio": "Meridian Senha",
+  "slug": "meridian-senha",
+  "materiais": {
+    "cartao": {
+      "acao": "criar"
+    },
+    "logo": {
+      "acao": "criar"
+    },
+    "site": {
+      "acao": "criar"
+    },
+    "timbrado": {
+      "acao": "criar"
+    }
+  },
+  "foto": {
+    "enviada": true,
+    "tratamento": "original"
+  }
+}
