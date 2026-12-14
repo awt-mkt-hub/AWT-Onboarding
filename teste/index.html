@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>teste — Multi Family Office</title>
+<title>teste — Planejamento Patrimonial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after {
     box-sizing: border-box;
@@ -16,23 +16,17 @@
 
   :root {
     --primary: #0D7A5F;
-    --primary-dark: #0a5c47;
-    --primary-deeper: #063d30;
-    --hero-bg: #071c16;
-    --hero-bg2: #0a2a1f;
+    --primary-dark: #0A5C47;
+    --hero-bg: #0a1f1a;
+    --hero-bg2: #0d2820;
     --white: #ffffff;
-    --off-white: #f8f9f7;
-    --light-gray: #f2f4f2;
-    --mid-gray: #e8ebe8;
-    --text-dark: #111810;
-    --text-mid: #3a4a3f;
-    --text-muted: #6b7a70;
-    --text-hero-muted: rgba(255,255,255,0.45);
-    --gold-accent: #c9a84c;
-    --border-light: rgba(13,122,95,0.15);
-    --border-hero: rgba(255,255,255,0.1);
-    --max-w: 1200px;
-    --section-pad: 100px 24px;
+    --off-white: #f8f9f8;
+    --light-gray: #f4f5f4;
+    --text-dark: #111111;
+    --text-mid: #3a3a3a;
+    --text-muted: #6b6b6b;
+    --border-light: #e2e6e4;
+    --gold-line: #0D7A5F;
   }
 
   html {
@@ -40,107 +34,38 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--white);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--text-dark);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    background: var(--white);
   }
 
-  /* ─── UTILITY ─── */
-  .section-label {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--primary);
-    display: block;
-    margin-bottom: 2rem;
-  }
-
-  .section-label::before {
-    content: "——— ";
-    letter-spacing: 0.05em;
-  }
-
-  .section-label.light {
-    color: rgba(255,255,255,0.5);
-  }
-
-  .section-label.light::before {
-    color: rgba(255,255,255,0.3);
-  }
-
-  .btn-primary {
-    display: inline-block;
-    background: var(--primary);
-    color: var(--white);
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 0.9rem 2.2rem;
-    border-radius: 2rem;
-    border: 2px solid var(--primary);
-    cursor: pointer;
-  }
-
-  .btn-primary:hover {
-    background: var(--primary-dark);
-    border-color: var(--primary-dark);
-  }
-
-  .btn-secondary {
-    display: inline-block;
-    background: transparent;
-    color: var(--white);
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 0.9rem 2.2rem;
-    border-radius: 2rem;
-    border: 2px solid rgba(255,255,255,0.35);
-    cursor: pointer;
-  }
-
-  .btn-secondary:hover {
-    border-color: rgba(255,255,255,0.7);
-    background: rgba(255,255,255,0.05);
-  }
-
-  /* ─── NAV ─── */
+  /* ============================================
+     NAVEGAÇÃO
+  ============================================ */
   nav {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    padding: 0 32px;
-    height: 72px;
+    padding: 1.25rem 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(7,28,22,0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
+    background: rgba(10, 31, 26, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(13, 122, 95, 0.2);
   }
 
   .nav-logo svg {
     height: 44px;
     width: auto;
+  }
+
+  .nav-logo svg text[fill="#0D7A5F"] {
+    fill: #ffffff;
   }
 
   .nav-links {
@@ -151,13 +76,12 @@
   }
 
   .nav-links a {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.65);
+    color: rgba(255,255,255,0.8);
     text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .nav-links a:hover {
@@ -165,928 +89,845 @@
   }
 
   .nav-cta {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.72rem;
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--primary) !important;
+    letter-spacing: 0.06em;
     text-decoration: none;
-    border: 1.5px solid var(--primary);
-    padding: 0.5rem 1.3rem;
-    border-radius: 2rem;
+    text-transform: uppercase;
   }
 
   .nav-cta:hover {
-    background: var(--primary);
-    color: var(--white) !important;
+    background: var(--primary-dark);
+    color: var(--white);
   }
 
-  .nav-mobile-toggle {
+  .nav-mobile-cta {
     display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    flex-direction: column;
-    gap: 5px;
-    padding: 4px;
   }
 
-  .nav-mobile-toggle span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: rgba(255,255,255,0.7);
-    border-radius: 2px;
-  }
-
-  /* ─── HERO ─── */
+  /* ============================================
+     HERO
+  ============================================ */
   #hero {
     min-height: 100vh;
-    background: var(--hero-bg);
-    padding: 0 24px;
+    background: linear-gradient(145deg, #0a1f1a 0%, #0d2820 55%, #0a1a14 100%);
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 0 2rem;
     position: relative;
     overflow: hidden;
   }
 
-  /* Geometric background elements */
-  #hero::before {
-    content: '';
-    position: absolute;
-    top: -120px;
-    right: -80px;
-    width: 520px;
-    height: 520px;
-    border: 1px solid rgba(13,122,95,0.18);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  #hero::after {
-    content: '';
-    position: absolute;
-    top: 60px;
-    right: 60px;
-    width: 320px;
-    height: 320px;
-    border: 1px solid rgba(13,122,95,0.1);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .hero-geo-line {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(13,122,95,0.4), transparent);
-    pointer-events: none;
-  }
-
-  .hero-geo-vert {
+  .hero-geo {
     position: absolute;
     top: 0;
-    bottom: 0;
-    right: 480px;
-    width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(13,122,95,0.12), transparent);
+    right: 0;
+    width: 55%;
+    height: 100%;
     pointer-events: none;
   }
 
-  .hero-dot {
-    position: absolute;
-    top: 50%;
-    right: 480px;
-    width: 6px;
-    height: 6px;
-    background: var(--primary);
-    border-radius: 50%;
-    transform: translate(50%, -50%);
-    pointer-events: none;
-  }
-
-  /* Hexagon decoration */
-  .hero-hex {
-    position: absolute;
-    right: 8%;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .hero-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
+  .hero-geo svg {
     width: 100%;
-    padding-top: 72px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    min-height: 100vh;
+    height: 100%;
   }
 
   .hero-content {
-    padding: 60px 0;
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: 6rem;
   }
 
   .hero-label {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.68rem;
-    font-weight: 600;
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--primary);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero-label::before {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 1.5px;
-    background: var(--primary);
+    margin-bottom: 1.75rem;
+    border-left: 2px solid var(--primary);
+    padding-left: 0.75rem;
   }
 
   .hero-headline {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
     font-weight: 600;
-    line-height: 1.12;
+    line-height: 1.18;
     color: var(--white);
-    margin-bottom: 1.8rem;
-    max-width: 580px;
+    max-width: 680px;
+    margin-bottom: 1.75rem;
+    letter-spacing: -0.01em;
   }
 
   .hero-headline em {
     font-style: italic;
-    color: var(--primary);
-  }
-
-  .hero-headline .muted-line {
-    color: var(--text-hero-muted);
-    font-weight: 400;
+    color: #4ecfb0;
   }
 
   .hero-subtext {
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    max-width: 520px;
     line-height: 1.75;
-    color: rgba(255,255,255,0.6);
-    max-width: 460px;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.75rem;
   }
 
-  .hero-ctas {
+  .hero-actions {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+  }
+
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .btn-outline-white:hover {
+    border-color: var(--white);
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
   }
 
   .hero-disclaimer {
-    font-size: 0.72rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    max-width: 680px;
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
     line-height: 1.65;
-    color: rgba(255,255,255,0.35);
-    max-width: 520px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding-top: 1.5rem;
   }
 
-  /* Right side visual */
-  .hero-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-
-  .hero-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(13,122,95,0.2);
-    border-radius: 4px;
-    padding: 2.5rem;
-    width: 100%;
-    max-width: 360px;
-    position: relative;
-  }
-
-  .hero-card-accent {
+  .hero-scroll-hint {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary), transparent);
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
   }
 
-  .hero-card-label {
-    font-family: 'Montserrat', Arial, sans-serif;
+  .hero-scroll-hint span {
     font-size: 0.65rem;
-    font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: 1.5rem;
+    color: rgba(255,255,255,0.35);
   }
 
-  .hero-card-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, rgba(13,122,95,0.8), rgba(13,122,95,0));
   }
 
-  .hero-card-item:last-of-type {
-    border-bottom: none;
-  }
-
-  .hero-card-icon {
-    width: 32px;
-    height: 32px;
-    background: rgba(13,122,95,0.15);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .hero-card-icon svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--primary);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .hero-card-text strong {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.85);
-    margin-bottom: 0.2rem;
-    font-family: 'Montserrat', Arial, sans-serif;
-  }
-
-  .hero-card-text span {
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.4);
-  }
-
-  /* ─── TRUST BAR ─── */
-  #trust {
+  /* ============================================
+     TRUST BAR
+  ============================================ */
+  #trust-bar {
     background: var(--white);
-    border-top: 1px solid var(--mid-gray);
-    border-bottom: 1px solid var(--mid-gray);
-    padding: 0;
+    border-bottom: 1px solid var(--border-light);
+    padding: 2.5rem 2rem;
   }
 
   .trust-inner {
-    max-width: var(--max-w);
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 24px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    align-items: center;
   }
 
   .trust-item {
-    padding: 2.5rem 2rem;
     display: flex;
     align-items: flex-start;
-    gap: 1.2rem;
-    border-right: 1px solid var(--mid-gray);
+    gap: 1rem;
   }
 
-  .trust-item:last-child {
-    border-right: none;
-  }
-
-  .trust-check {
+  .trust-icon {
     width: 36px;
     height: 36px;
-    background: rgba(13,122,95,0.08);
     border-radius: 50%;
+    background: rgba(13,122,95,0.1);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .trust-check svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--primary);
-    fill: none;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 700;
   }
 
   .trust-text strong {
     display: block;
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.88rem;
+    font-weight: 600;
     color: var(--text-dark);
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.2rem;
     letter-spacing: 0.01em;
   }
 
-  .trust-text p {
-    font-size: 0.8rem;
+  .trust-text span {
+    font-size: 0.78rem;
     color: var(--text-muted);
-    line-height: 1.55;
+    font-weight: 400;
   }
 
-  /* ─── ESPECIALIDADES ─── */
+  .trust-divider {
+    width: 1px;
+    height: 48px;
+    background: var(--border-light);
+    justify-self: center;
+  }
+
+  /* ============================================
+     ESPECIALIDADES
+  ============================================ */
   #especialidades {
     background: var(--white);
-    padding: var(--section-pad);
+    padding: 7rem 2rem;
   }
 
-  .especialidades-inner {
-    max-width: var(--max-w);
+  .section-inner {
+    max-width: 1200px;
     margin: 0 auto;
   }
 
-  .especialidades-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: end;
-    margin-bottom: 4rem;
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 2.25rem;
   }
 
-  .especialidades-headline {
+  .section-headline {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.22;
     color: var(--text-dark);
+    max-width: 580px;
+    margin-bottom: 1rem;
   }
 
-  .especialidades-headline em {
+  .section-headline em {
     font-style: italic;
     color: var(--primary);
   }
 
-  .especialidades-intro {
-    font-size: 0.95rem;
-    line-height: 1.8;
+  .section-sub {
+    font-size: 1rem;
     color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.72;
+    margin-bottom: 3.5rem;
+    font-weight: 300;
   }
 
-  .especialidades-grid {
+  .esp-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border: 1px solid var(--mid-gray);
+    gap: 1.5px;
+    background: var(--border-light);
+    border: 1px solid var(--border-light);
+    border-radius: 2px;
+    overflow: hidden;
   }
 
-  .espec-card {
-    padding: 2.8rem 2.2rem;
-    border-right: 1px solid var(--mid-gray);
-    position: relative;
+  .esp-card {
     background: var(--white);
+    padding: 2.5rem 2rem;
+    position: relative;
   }
 
-  .espec-card:last-child {
-    border-right: none;
+  .esp-card:hover {
+    background: #fafcfb;
   }
 
-  .espec-card-top {
-    position: absolute;
-    top: 0;
-    left: 2.2rem;
-    width: 48px;
-    height: 2px;
-    background: var(--primary);
-  }
-
-  .espec-num {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 3rem;
+  .esp-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
     font-weight: 400;
     color: rgba(13,122,95,0.12);
     line-height: 1;
-    margin-bottom: 1.2rem;
-    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    display: block;
   }
 
-  .espec-icon-wrap {
-    width: 48px;
-    height: 48px;
-    background: rgba(13,122,95,0.08);
-    border-radius: 4px;
+  .esp-icon-line {
+    width: 32px;
+    height: 2px;
+    background: var(--primary);
+    margin-bottom: 1.25rem;
+  }
+
+  .esp-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .esp-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.72;
+    font-weight: 300;
+  }
+
+  .esp-tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    border: 1px solid rgba(13,122,95,0.3);
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  /* ============================================
+     ESTRATÉGIA / SOBRE
+  ============================================ */
+  #sobre {
+    background: var(--off-white);
+    padding: 7rem 2rem;
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .sobre-left {}
+
+  .sobre-right {
+    padding-top: 1rem;
+  }
+
+  .sobre-visual {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(145deg, #0a1f1a 0%, #0d2820 100%);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.5rem;
   }
 
-  .espec-icon-wrap svg {
-    width: 22px;
-    height: 22px;
-    stroke: var(--primary);
-    fill: none;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .sobre-visual-inner {
+    text-align: center;
+    color: rgba(255,255,255,0.9);
   }
 
-  .espec-title {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-dark);
-    margin-bottom: 0.9rem;
-    letter-spacing: 0.01em;
-  }
-
-  .espec-desc {
-    font-size: 0.85rem;
-    line-height: 1.75;
-    color: var(--text-muted);
-  }
-
-  .espec-card:hover {
-    background: var(--off-white);
-  }
-
-  /* ─── SOBRE ─── */
-  #sobre {
-    background: var(--light-gray);
-    padding: var(--section-pad);
-  }
-
-  .sobre-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 6rem;
-    align-items: start;
-  }
-
-  .sobre-left {
-    position: sticky;
-    top: 100px;
-  }
-
-  .sobre-headline {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.9rem, 3vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--text-dark);
-    margin-bottom: 1.5rem;
-  }
-
-  .sobre-headline em {
+  .sobre-visual-inner .big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    font-weight: 400;
     font-style: italic;
-    color: var(--primary);
+    color: rgba(13,122,95,0.35);
+    line-height: 1;
+    display: block;
   }
 
-  .sobre-desc {
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: var(--text-muted);
-    margin-bottom: 2rem;
-  }
-
-  .sobre-link {
-    font-family: 'Montserrat', Arial, sans-serif;
+  .sobre-visual-tagline {
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--primary);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.75rem;
   }
 
-  .sobre-link:hover {
-    gap: 0.75rem;
+  .sobre-visual-geo {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
   }
 
-  .sobre-right {
+  .valores-list {
+    list-style: none;
+    margin-top: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 1rem;
   }
 
-  .sobre-block {
-    padding: 2.2rem 0;
-    border-bottom: 1px solid var(--mid-gray);
-  }
-
-  .sobre-block:first-child {
-    padding-top: 0;
-  }
-
-  .sobre-block:last-child {
-    border-bottom: none;
-  }
-
-  .sobre-block-label {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: 0.9rem;
-  }
-
-  .sobre-block-text {
-    font-size: 0.95rem;
-    line-height: 1.8;
-    color: var(--text-mid);
-  }
-
-  .sobre-valores {
+  .valores-list li {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-  }
-
-  .valor-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.9rem;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.92rem;
     color: var(--text-mid);
+    line-height: 1.6;
   }
 
   .valor-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(13,122,95,0.12);
+    border: 1px solid rgba(13,122,95,0.3);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .valor-dot::after {
+    content: '';
     width: 6px;
     height: 6px;
-    background: var(--primary);
     border-radius: 50%;
-    flex-shrink: 0;
+    background: var(--primary);
+    display: block;
   }
 
-  /* ─── APPROACH ─── */
-  #approach {
+  .missao-block {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border-left: 3px solid var(--primary);
     background: var(--white);
-    padding: var(--section-pad);
+    border-radius: 0 2px 2px 0;
   }
 
-  .approach-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-  }
-
-  .approach-top {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-    margin-bottom: 5rem;
-  }
-
-  .approach-headline {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.9rem, 3vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--text-dark);
-  }
-
-  .approach-headline em {
-    font-style: italic;
-    color: var(--primary);
-  }
-
-  .approach-text {
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: var(--text-muted);
-    padding-top: 0.5rem;
-  }
-
-  .approach-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--mid-gray);
-  }
-
-  .step-item {
-    padding: 2.5rem 2rem 2.5rem 0;
-    padding-right: 2rem;
-    border-right: 1px solid var(--mid-gray);
-  }
-
-  .step-item:last-child {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .step-item:not(:first-child) {
-    padding-left: 2rem;
-  }
-
-  .step-num {
-    font-family: 'Montserrat', Arial, sans-serif;
+  .missao-block .block-label {
     font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
     color: var(--primary);
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.6rem;
   }
 
-  .step-title {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
+  .missao-block p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.72;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* ============================================
+     DIFERENCIAIS
+  ============================================ */
+  #diferenciais {
+    background: var(--white);
+    padding: 7rem 2rem;
+  }
+
+  .dif-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .dif-left {}
+
+  .dif-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .dif-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid var(--border-light);
+    border-radius: 2px;
+  }
+
+  .dif-item:hover {
+    border-color: rgba(13,122,95,0.3);
+  }
+
+  .dif-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: rgba(13,122,95,0.25);
+    line-height: 1;
+    padding-top: 0.1rem;
+    text-align: center;
+  }
+
+  .dif-content h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--text-dark);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.01em;
   }
 
-  .step-desc {
-    font-size: 0.8rem;
-    line-height: 1.7;
+  .dif-content p {
+    font-size: 0.84rem;
     color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
   }
 
-  /* ─── CTA FINAL ─── */
+  /* ============================================
+     CTA FINAL
+  ============================================ */
   #cta-final {
-    background: var(--hero-bg);
-    padding: 120px 24px;
+    background: linear-gradient(145deg, #0a1f1a 0%, #0d2820 55%, #0a1a14 100%);
+    padding: 7rem 2rem;
     position: relative;
     overflow: hidden;
   }
 
-  #cta-final::before {
-    content: '';
+  .cta-geo {
     position: absolute;
-    bottom: -200px;
-    left: -200px;
-    width: 500px;
-    height: 500px;
-    border: 1px solid rgba(13,122,95,0.12);
-    border-radius: 50%;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
     pointer-events: none;
   }
 
-  #cta-final::after {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 350px;
-    height: 350px;
-    border: 1px solid rgba(13,122,95,0.08);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .cta-final-inner {
-    max-width: 720px;
+  .cta-inner {
+    max-width: 1200px;
     margin: 0 auto;
-    text-align: center;
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
   }
 
-  .cta-final-headline {
+  .cta-left {}
+
+  .cta-left .section-label {
+    color: rgba(78,207,176,0.9);
+  }
+
+  .cta-headline {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 600;
-    line-height: 1.18;
+    line-height: 1.2;
     color: var(--white);
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.5rem;
   }
 
-  .cta-final-headline em {
+  .cta-headline em {
     font-style: italic;
-    color: var(--primary);
+    color: #4ecfb0;
   }
 
-  .cta-final-sub {
-    font-size: 0.95rem;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.75;
+  .cta-sub {
+    font-size: 0.98rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.72;
+    font-weight: 300;
     margin-bottom: 2.5rem;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 420px;
   }
 
-  .cta-final-btns {
+  .cta-actions {
     display: flex;
     gap: 1rem;
-    justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 3rem;
   }
 
-  .cta-final-disclaimer {
+  .btn-wpp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--primary);
+    color: var(--white);
+    padding: 1rem 2.25rem;
+    border-radius: 2px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .btn-wpp:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+  }
+
+  .btn-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 1rem 2.25rem;
+    border-radius: 2px;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .btn-email:hover {
+    border-color: rgba(255,255,255,0.7);
+    color: var(--white);
+  }
+
+  .cta-right {
+    padding: 2.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .contact-row:first-child {
+    padding-top: 0;
+  }
+
+  .contact-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    background: rgba(13,122,95,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #4ecfb0;
+  }
+
+  .contact-info strong {
+    display: block;
     font-size: 0.72rem;
-    line-height: 1.65;
-    color: rgba(255,255,255,0.3);
-    max-width: 640px;
-    margin: 0 auto;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    padding-top: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.3rem;
   }
 
-  /* ─── FOOTER ─── */
+  .contact-info a,
+  .contact-info span {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-weight: 400;
+  }
+
+  .contact-info a:hover {
+    color: var(--white);
+  }
+
+  /* ============================================
+     FOOTER
+  ============================================ */
   footer {
-    background: #040e0a;
-    padding: 72px 24px 40px;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    background: #07140f;
+    padding: 4rem 2rem 2.5rem;
+    border-top: 1px solid rgba(13,122,95,0.2);
   }
 
   .footer-inner {
-    max-width: var(--max-w);
+    max-width: 1200px;
     margin: 0 auto;
   }
 
   .footer-top {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.5fr;
-    gap: 4rem;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
     padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     margin-bottom: 2.5rem;
-  }
-
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
   }
 
   .footer-brand svg {
     height: 48px;
     width: auto;
+    margin-bottom: 1.25rem;
   }
 
-  /* Make logo visible on dark footer */
-  .footer-brand svg text {
-    fill: rgba(255,255,255,0.85) !important;
+  .footer-brand p {
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.72;
+    max-width: 320px;
+    font-weight: 300;
   }
 
-  .footer-brand-desc {
-    font-size: 0.82rem;
-    line-height: 1.75;
-    color: rgba(255,255,255,0.4);
-    max-width: 260px;
-  }
-
-  .footer-col-title {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+  .footer-col h5 {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.35);
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.25rem;
   }
 
-  .footer-links {
+  .footer-col ul {
     list-style: none;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
   }
 
-  .footer-links a {
-    font-size: 0.82rem;
-    color: rgba(255,255,255,0.5);
-    text-decoration: none;
-  }
-
-  .footer-links a:hover {
-    color: rgba(255,255,255,0.85);
-  }
-
-  .footer-contact-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin-bottom: 1rem;
-  }
-
-  .footer-contact-item span:first-child {
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.3);
-    font-family: 'Montserrat', Arial, sans-serif;
-  }
-
-  .footer-contact-item a,
-  .footer-contact-item span:last-child {
-    font-size: 0.82rem;
+  .footer-col ul a {
+    font-size: 0.88rem;
     color: rgba(255,255,255,0.6);
     text-decoration: none;
+    font-weight: 300;
   }
 
-  .footer-contact-item a:hover {
-    color: var(--primary);
+  .footer-col ul a:hover {
+    color: var(--white);
+  }
+
+  .footer-disclaimer {
+    padding: 1.75rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  .footer-disclaimer p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.72;
+    font-weight: 300;
   }
 
   .footer-bottom {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 1rem;
   }
 
-  .footer-disclaimer {
+  .footer-bottom p {
     font-size: 0.75rem;
-    line-height: 1.7;
     color: rgba(255,255,255,0.3);
-    max-width: 680px;
+    font-weight: 300;
   }
 
-  .footer-copy {
+  .footer-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-bottom-links a {
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.2);
-    white-space: nowrap;
-    font-family: 'Montserrat', Arial, sans-serif;
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
   }
 
-  /* ─── RESPONSIVE ─── */
+  .footer-bottom-links a:hover {
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ============================================
+     RESPONSIVO
+  ============================================ */
   @media (max-width: 1024px) {
-    .hero-inner {
+    .trust-inner {
       grid-template-columns: 1fr;
-      gap: 3rem;
+      gap: 1.5rem;
     }
 
-    .hero-visual {
+    .trust-divider {
       display: none;
     }
 
-    .especialidades-header {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .especialidades-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .espec-card {
-      border-right: none;
-      border-bottom: 1px solid var(--mid-gray);
-    }
-
-    .espec-card:last-child {
-      border-bottom: none;
-    }
-
-    .sobre-inner {
+    .sobre-grid {
       grid-template-columns: 1fr;
       gap: 3rem;
     }
 
-    .sobre-left {
-      position: static;
-    }
-
-    .approach-top {
+    .dif-grid {
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 2.5rem;
     }
 
-    .approach-steps {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .step-item:nth-child(2) {
-      border-right: none;
-    }
-
-    .step-item:nth-child(3) {
-      border-right: 1px solid var(--mid-gray);
+    .cta-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
     }
 
     .footer-top {
       grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
     }
 
     .footer-brand {
@@ -1095,101 +936,91 @@
   }
 
   @media (max-width: 768px) {
-    :root {
-      --section-pad: 72px 24px;
-    }
-
     nav {
-      padding: 0 20px;
+      padding: 1rem 1.25rem;
     }
 
     .nav-links {
       display: none;
     }
 
-    .nav-mobile-toggle {
-      display: flex;
+    .nav-mobile-cta {
+      display: inline-flex;
+      background: var(--primary);
+      color: var(--white);
+      padding: 0.55rem 1.1rem;
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
     }
 
-    .trust-inner {
-      grid-template-columns: 1fr;
+    #hero {
+      padding: 0 1.25rem;
     }
 
-    .trust-item {
-      border-right: none;
-      border-bottom: 1px solid var(--mid-gray);
-      padding: 1.8rem 1.2rem;
+    .hero-content {
+      padding-top: 7rem;
     }
 
-    .trust-item:last-child {
-      border-bottom: none;
+    .hero-geo {
+      width: 100%;
+      opacity: 0.3;
     }
 
-    .approach-steps {
-      grid-template-columns: 1fr;
-    }
-
-    .step-item {
-      border-right: none;
-      border-bottom: 1px solid var(--mid-gray);
-      padding: 1.8rem 0;
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    .step-item:not(:first-child) {
-      padding-left: 0;
-    }
-
-    .step-item:last-child {
-      border-bottom: none;
-    }
-
-    .footer-top {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .footer-brand {
-      grid-column: auto;
-    }
-
-    .footer-bottom {
-      flex-direction: column;
-    }
-
-    .hero-ctas {
+    .hero-actions {
       flex-direction: column;
       align-items: flex-start;
     }
 
-    .cta-final-btns {
+    .btn-primary,
+    .btn-outline-white,
+    .btn-wpp,
+    .btn-email {
+      width: 100%;
+      justify-content: center;
+    }
+
+    #especialidades,
+    #sobre,
+    #diferenciais,
+    #cta-final {
+      padding: 4.5rem 1.25rem;
+    }
+
+    .esp-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
       flex-direction: column;
-      align-items: center;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .hero-headline {
-      font-size: 2.2rem;
+      align-items: flex-start;
     }
 
-    .nav-logo svg {
-      height: 36px;
+    .cta-right {
+      padding: 1.75rem 1.25rem;
     }
   }
 </style>
 </head>
 <body>
 
-<!-- ─── NAVEGAÇÃO ─── -->
+<!-- ============================================
+     NAVEGAÇÃO
+============================================ -->
 <nav>
-  <a href="#" class="nav-logo">
+  <a href="#hero" class="nav-logo">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90">
       <defs>
         <linearGradient id="grad1nav" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#0D7A5F;stop-opacity:1" />
-          <stop offset="100%" style="stop-color:#0A5C47;stop-opacity:1" />
+          <stop offset="0%" style="stop-color:#4ecfb0;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#0D7A5F;stop-opacity:1" />
         </linearGradient>
       </defs>
       <g transform="translate(12, 10)">
@@ -1197,344 +1028,352 @@
         <line x1="22" y1="20" x2="34" y2="38" stroke="url(#grad1nav)" stroke-width="2.5" stroke-linecap="round"/>
         <line x1="46" y1="20" x2="34" y2="38" stroke="url(#grad1nav)" stroke-width="2.5" stroke-linecap="round"/>
         <line x1="22" y1="20" x2="46" y2="20" stroke="url(#grad1nav)" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="34" cy="38" r="2.2" fill="#0D7A5F"/>
+        <circle cx="34" cy="38" r="2.2" fill="#4ecfb0"/>
       </g>
       <text x="82" y="43" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff" dominant-baseline="middle">teste</text>
-      <text x="84" y="65" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="400" letter-spacing="3.5" fill="rgba(255,255,255,0.5)" dominant-baseline="middle"></text>
+      <text x="84" y="65" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="400" letter-spacing="3.5" fill="rgba(255,255,255,0.55)" dominant-baseline="middle"></text>
       <rect x="82" y="74" width="48" height="1.5" rx="1" fill="rgba(255,255,255,0.2)"/>
     </svg>
   </a>
   <ul class="nav-links">
     <li><a href="#especialidades">Especialidades</a></li>
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#approach">Abordagem</a></li>
-    <li><a href="https://wa.me/5511989667904" class="nav-cta">Agende uma conversa</a></li>
+    <li><a href="#sobre">O Escritório</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#cta-final" class="nav-cta">Agende uma conversa</a></li>
   </ul>
-  <button class="nav-mobile-toggle" aria-label="Menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <a href="https://wa.me/5511988887777" class="nav-mobile-cta" target="_blank" rel="noopener">Contato</a>
 </nav>
 
-<!-- ─── HERO ─── -->
+<!-- ============================================
+     HERO
+============================================ -->
 <section id="hero">
-  <div class="hero-geo-line"></div>
-  <div class="hero-geo-vert"></div>
-  <div class="hero-dot"></div>
 
-  <div class="hero-inner">
-    <div class="hero-content">
-      <span class="hero-label">Multi Family Office Independente</span>
+  <div class="hero-geo">
+    <svg viewBox="0 0 700 900" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="600" cy="150" r="320" fill="none" stroke="rgba(13,122,95,0.12)" stroke-width="1.5"/>
+      <circle cx="600" cy="150" r="220" fill="none" stroke="rgba(13,122,95,0.09)" stroke-width="1"/>
+      <circle cx="600" cy="150" r="130" fill="none" stroke="rgba(13,122,95,0.07)" stroke-width="1"/>
+      <line x1="300" y1="0" x2="700" y2="500" stroke="rgba(13,122,95,0.06)" stroke-width="1"/>
+      <line x1="400" y1="0" x2="150" y2="900" stroke="rgba(13,122,95,0.04)" stroke-width="1"/>
+      <polygon points="580,80 650,180 580,280 510,180" fill="none" stroke="rgba(78,207,176,0.1)" stroke-width="1.5"/>
+      <polygon points="560,100 620,180 560,260 500,180" fill="none" stroke="rgba(78,207,176,0.06)" stroke-width="1"/>
+      <circle cx="580" cy="180" r="4" fill="rgba(78,207,176,0.3)"/>
+      <line x1="300" y1="500" x2="700" y2="700" stroke="rgba(13,122,95,0.05)" stroke-width="1"/>
+      <line x1="200" y1="600" x2="650" y2="900" stroke="rgba(13,122,95,0.04)" stroke-width="1"/>
+    </svg>
+  </div>
 
-      <h1 class="hero-headline">
-        Estruture o que<br>
-        você construiu<br>
-        com a mesma<br>
-        dedicação que<br>
-        <em>levou uma vida</em><br>
-        <span class="muted-line">para edificar.</span>
-      </h1>
-
-      <p class="hero-subtext">
-        Uma única estratégia de planejamento. Visão global, estrutura sólida e acompanhamento dedicado para famílias que pensam além das fronteiras.
-      </p>
-
-      <div class="hero-ctas">
-        <a href="https://wa.me/5511989667904" class="btn-primary">Converse sobre seu planejamento</a>
-        <a href="#especialidades" class="btn-secondary">Conhecer o escritório</a>
-      </div>
-
-      <p class="hero-disclaimer">
-        teste integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
-      </p>
+  <div class="hero-content">
+    <span class="hero-label">——— Multi Family Office</span>
+    <h1 class="hero-headline">
+      Organize seu patrimônio com <em>estratégia</em> e clareza real
+    </h1>
+    <p class="hero-subtext">
+      Uma única estratégia de planejamento. Sem conflito de interesses, sem ruído. Só o que realmente importa para o seu futuro.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511988887777" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Converse sobre seu planejamento
+      </a>
+      <a href="#especialidades" class="btn-outline-white">
+        Conheça o escritório
+      </a>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-card">
-        <div class="hero-card-accent"></div>
-        <div class="hero-card-label">Áreas de atuação</div>
-
-        <div class="hero-card-item">
-          <div class="hero-card-icon">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </div>
-          <div class="hero-card-text">
-            <strong>Internacional / Offshore</strong>
-            <span>Estruturação patrimonial global</span>
-          </div>
-        </div>
-
-        <div class="hero-card-item">
-          <div class="hero-card-icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <path d="M3 9h18M9 21V9"/>
-            </svg>
-          </div>
-          <div class="hero-card-text">
-            <strong>Private Equity</strong>
-            <span>Acesso a oportunidades exclusivas</span>
-          </div>
-        </div>
-
-        <div class="hero-card-item">
-          <div class="hero-card-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <div class="hero-card-text">
-            <strong>Prevenção a Fraudes</strong>
-            <span>Mapeamento e proteção patrimonial</span>
-          </div>
-        </div>
-      </div>
+    <div class="hero-disclaimer">
+      <strong style="display:block; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:0.5rem; font-weight:500;">Vínculo regulatório</strong>
+      teste integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
     </div>
   </div>
+
+  <div class="hero-scroll-hint">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+
 </section>
 
-<!-- ─── TRUST BAR ─── -->
-<section id="trust">
+<!-- ============================================
+     TRUST BAR
+============================================ -->
+<section id="trust-bar">
   <div class="trust-inner">
     <div class="trust-item">
-      <div class="trust-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
+      <div class="trust-icon">✓</div>
       <div class="trust-text">
-        <strong>Independência Total</strong>
-        <p>Sem conflito de interesses. Sua família em primeiro lugar, sempre.</p>
+        <strong>Independência total</strong>
+        <span>Sem vínculo com bancos ou corretoras. Só o seu interesse.</span>
       </div>
     </div>
+    <div class="trust-divider"></div>
     <div class="trust-item">
-      <div class="trust-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
+      <div class="trust-icon">✓</div>
       <div class="trust-text">
-        <strong>Estratégia Unificada</strong>
-        <p>Uma única visão consolidada do patrimônio, em qualquer lugar do mundo.</p>
+        <strong>Estratégia consolidada</strong>
+        <span>Uma única visão do seu patrimônio, local e internacional.</span>
       </div>
     </div>
+    <div class="trust-divider"></div>
     <div class="trust-item">
-      <div class="trust-check">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-      </div>
+      <div class="trust-icon">✓</div>
       <div class="trust-text">
-        <strong>Ecossistema AWT</strong>
-        <p>Respaldo regulatório e infraestrutura de um grupo consolidado no Brasil.</p>
+        <strong>Planejamento estruturado</strong>
+        <span>Da organização patrimonial ao horizonte de longo prazo.</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── ESPECIALIDADES ─── -->
+<!-- ============================================
+     ESPECIALIDADES
+============================================ -->
 <section id="especialidades">
-  <div class="especialidades-inner">
-    <div class="especialidades-header">
-      <div>
-        <span class="section-label">Especialidades</span>
-        <h2 class="especialidades-headline">
-          Soluções construídas<br>
-          para patrimônios<br>
-          <em>sem fronteiras.</em>
-        </h2>
-      </div>
-      <p class="especialidades-intro">
-        Cada família tem uma história única. Por isso, estruturamos um planejamento patrimonial que respeita sua complexidade — e conecta as peças certas, nos momentos certos.
-      </p>
-    </div>
+  <div class="section-inner">
+    <p class="section-label">——— Especialidades</p>
+    <h2 class="section-headline">
+      Áreas em que somos <em>especialistas</em>
+    </h2>
+    <p class="section-sub">
+      Cada família tem uma trajetória única. Nosso trabalho é mapear, planejar e acompanhar cada dimensão do seu patrimônio com profundidade.
+    </p>
 
-    <div class="especialidades-grid">
-      <div class="espec-card">
-        <div class="espec-card-top"></div>
-        <div class="espec-num">01</div>
-        <div class="espec-icon-wrap">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-        </div>
-        <h3 class="espec-title">Internacional / Offshore</h3>
-        <p class="espec-desc">Organizamos estruturas patrimoniais além-fronteiras com planejamento eficiente, respeitando as legislações locais e os objetivos de cada família. Conectamos ao mundo sem perder a visão do todo.</p>
+    <div class="esp-grid">
+
+      <div class="esp-card">
+        <span class="esp-number">01</span>
+        <div class="esp-icon-line"></div>
+        <h3 class="esp-title">Internacional / Offshore</h3>
+        <p class="esp-desc">
+          Estruturamos e acompanhamos patrimônios além das fronteiras do Brasil. Planejamento patrimonial internacional com compliance, eficiência e visão global — conectando você às melhores estruturas do mundo.
+        </p>
+        <span class="esp-tag">Internacional</span>
       </div>
 
-      <div class="espec-card">
-        <div class="espec-card-top"></div>
-        <div class="espec-num">02</div>
-        <div class="espec-icon-wrap">
-          <svg viewBox="0 0 24 24">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-          </svg>
-        </div>
-        <h3 class="espec-title">Private Equity</h3>
-        <p class="espec-desc">Mapeamos e conectamos famílias a oportunidades em empresas privadas com potencial de longo prazo. Acompanhamos o ciclo completo com análise rigorosa e visão estratégica.</p>
+      <div class="esp-card">
+        <span class="esp-number">02</span>
+        <div class="esp-icon-line"></div>
+        <h3 class="esp-title">Private Equity</h3>
+        <p class="esp-desc">
+          Mapeamos e acompanhamos oportunidades no universo de empresas privadas. Organizamos sua exposição a capital privado com disciplina e visão de longo prazo — sem pressão de curto prazo.
+        </p>
+        <span class="esp-tag">Capital Privado</span>
       </div>
 
-      <div class="espec-card">
-        <div class="espec-card-top"></div>
-        <div class="espec-num">03</div>
-        <div class="espec-icon-wrap">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </div>
-        <h3 class="espec-title">Prevenção a Fraudes</h3>
-        <p class="espec-desc">Mapeamos vulnerabilidades, estruturamos camadas de proteção e acompanhamos o patrimônio com protocolos rigorosos. Proteger o que você construiu é parte essencial do planejamento.</p>
+      <div class="esp-card">
+        <span class="esp-number">03</span>
+        <div class="esp-icon-line"></div>
+        <h3 class="esp-title">Proteção contra Fraudes</h3>
+        <p class="esp-desc">
+          Consolidamos e mapeamos riscos patrimoniais, estruturando camadas de proteção para blindar o que você construiu. Segurança jurídica, operacional e reputacional para famílias de alto patrimônio.
+        </p>
+        <span class="esp-tag">Proteção Patrimonial</span>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- ─── SOBRE ─── -->
+<!-- ============================================
+     SOBRE
+============================================ -->
 <section id="sobre">
-  <div class="sobre-inner">
-    <div class="sobre-left">
-      <span class="section-label">Sobre o escritório</span>
-      <h2 class="sobre-headline">
-        Mais do que um<br>
-        escritório — uma<br>
-        <em>relação de confiança.</em>
-      </h2>
-      <p class="sobre-desc">
-        O teste nasceu com uma convicção: famílias com patrimônios complexos merecem um parceiro que pense junto, não apenas execute. Nossa abordagem é colaborativa, transparente e construída para durar.
-      </p>
-      <a href="https://wa.me/5511989667904" class="sobre-link">
-        Agendar uma conversa
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"/>
-          <polyline points="12 5 19 12 12 19"/>
-        </svg>
-      </a>
-    </div>
+  <div class="section-inner">
+    <div class="sobre-grid">
 
-    <div class="sobre-right">
-      <div class="sobre-block">
-        <div class="sobre-block-label">Visão</div>
-        <p class="sobre-block-text">dasd</p>
-      </div>
-
-      <div class="sobre-block">
-        <div class="sobre-block-label">Missão</div>
-        <p class="sobre-block-text">asdasd</p>
-      </div>
-
-      <div class="sobre-block">
-        <div class="sobre-block-label">Slogan</div>
-        <p class="sobre-block-text" style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; font-style: italic; color: var(--text-dark);">teste</p>
-      </div>
-
-      <div class="sobre-block">
-        <div class="sobre-block-label">Valores</div>
-        <div class="sobre-valores">
-          <div class="valor-item">
-            <div class="valor-dot"></div>
-            <span>asads</span>
+      <div class="sobre-left">
+        <div class="sobre-visual">
+          <svg class="sobre-visual-geo" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="400" cy="80" r="200" fill="none" stroke="rgba(13,122,95,0.15)" stroke-width="1.5"/>
+            <circle cx="400" cy="80" r="140" fill="none" stroke="rgba(13,122,95,0.1)" stroke-width="1"/>
+            <line x1="0" y1="200" x2="500" y2="100" stroke="rgba(13,122,95,0.08)" stroke-width="1"/>
+            <line x1="100" y1="400" x2="450" y2="0" stroke="rgba(13,122,95,0.06)" stroke-width="1"/>
+            <polygon points="250,80 320,160 250,240 180,160" fill="none" stroke="rgba(78,207,176,0.2)" stroke-width="1.5"/>
+            <circle cx="250" cy="160" r="6" fill="rgba(78,207,176,0.4)"/>
+            <circle cx="250" cy="160" r="20" fill="none" stroke="rgba(78,207,176,0.15)" stroke-width="1"/>
+          </svg>
+          <div class="sobre-visual-inner">
+            <span class="big-letter">t</span>
+            <p class="sobre-visual-tagline">Multi Family Office</p>
           </div>
         </div>
       </div>
 
-      <div class="sobre-block">
-        <div class="sobre-block-label">Diferenciais</div>
-        <p class="sobre-block-text">dasda</p>
-      </div>
-
-      <div class="sobre-block">
-        <div class="sobre-block-label">Para quem</div>
-        <p class="sobre-block-text">adasda</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── ABORDAGEM ─── -->
-<section id="approach">
-  <div class="approach-inner">
-    <div class="approach-top">
-      <div>
-        <span class="section-label">Nossa abordagem</span>
-        <h2 class="approach-headline">
-          Uma única estratégia<br>
-          de planejamento.<br>
-          <em>Do início ao legado.</em>
+      <div class="sobre-right">
+        <p class="section-label">——— O Escritório</p>
+        <h2 class="section-headline">
+          Construímos junto o que <em>importa</em>
         </h2>
-      </div>
-      <p class="approach-text">
-        Não trabalhamos com soluções prontas. Mapeamos, organizamos e acompanhamos cada aspecto do seu patrimônio dentro de um plano coerente, revisado continuamente ao longo do tempo.
-      </p>
-    </div>
+        <p style="font-size:0.95rem; color:var(--text-mid); line-height:1.75; margin-bottom:1.5rem; font-weight:300;">
+          teste nasceu da convicção de que famílias de alto patrimônio merecem um parceiro genuinamente independente — alguém que organize, planeje e acompanhe, sem agenda oculta.
+        </p>
+        <p style="font-size:0.95rem; color:var(--text-mid); line-height:1.75; font-weight:300;">
+          Nossa visão: dasd. Nossa missão: conduzir cada família com clareza, estrutura e honestidade — de hoje até as próximas gerações.
+        </p>
 
-    <div class="approach-steps">
-      <div class="step-item">
-        <div class="step-num">ETAPA 01</div>
-        <div class="step-title">Mapear</div>
-        <p class="step-desc">Consolidamos um panorama completo do patrimônio — estruturas, fluxos e objetivos — antes de qualquer recomendação.</p>
+        <ul class="valores-list">
+          <li>
+            <span class="valor-dot"></span>
+            <span><strong style="font-weight:600; color:var(--text-dark);">Valores que nos guiam:</strong> asads — a base de cada conversa, cada estrutura, cada decisão.</span>
+          </li>
+          <li>
+            <span class="valor-dot"></span>
+            <span>Planejamos com horizonte de longo prazo, sem pressão de curto prazo.</span>
+          </li>
+          <li>
+            <span class="valor-dot"></span>
+            <span>Transparência total: você entende cada etapa do seu planejamento patrimonial.</span>
+          </li>
+        </ul>
+
+        <div class="missao-block">
+          <p class="block-label">——— Nossa missão</p>
+          <p>"asdasd — organizando o presente, construindo o futuro que sua família merece."</p>
+        </div>
       </div>
-      <div class="step-item">
-        <div class="step-num">ETAPA 02</div>
-        <div class="step-title">Planejar</div>
-        <p class="step-desc">Construímos uma única estratégia de planejamento, alinhada à sua visão de longo prazo e às necessidades da família.</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     DIFERENCIAIS
+============================================ -->
+<section id="diferenciais">
+  <div class="section-inner">
+    <div class="dif-grid">
+
+      <div class="dif-left">
+        <p class="section-label">——— Diferenciais</p>
+        <h2 class="section-headline">
+          Por que <em>diferentes</em>?
+        </h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.75; margin-top:1rem; font-weight:300; max-width:280px;">
+          dasda — esses são os pilares que nos separam do modelo convencional de assessoria.
+        </p>
       </div>
-      <div class="step-item">
-        <div class="step-num">ETAPA 03</div>
-        <div class="step-title">Estruturar</div>
-        <p class="step-desc">Organizamos as camadas jurídicas, fiscais e operacionais que suportam o plano — no Brasil e no exterior.</p>
-      </div>
-      <div class="step-item">
-        <div class="step-num">ETAPA 04</div>
-        <div class="step-title">Acompanhar</div>
-        <p class="step-desc">Estamos presentes em cada revisão, decisão relevante e mudança de cenário. Sua família não enfrenta isso sozinha.</p>
+
+      <div class="dif-right">
+
+        <div class="dif-item">
+          <span class="dif-num">01</span>
+          <div class="dif-content">
+            <h4>Zero conflito de interesses</h4>
+            <p>Não recebemos comissão de produtos. Nossa única remuneração vem de você — o que garante alinhamento total de interesses no planejamento do seu patrimônio.</p>
+          </div>
+        </div>
+
+        <div class="dif-item">
+          <span class="dif-num">02</span>
+          <div class="dif-content">
+            <h4>Visão consolidada e independente</h4>
+            <p>Organizamos e consolidamos todo o seu patrimônio em uma única visão — local, offshore, empresarial — sem amarras institucionais.</p>
+          </div>
+        </div>
+
+        <div class="dif-item">
+          <span class="dif-num">03</span>
+          <div class="dif-content">
+            <h4>Acesso ao ecossistema AWT Group</h4>
+            <p>Nossos profissionais operam conectados à AWT Independence S.A., garantindo estrutura técnica, regulatória e operacional de alto padrão.</p>
+          </div>
+        </div>
+
+        <div class="dif-item">
+          <span class="dif-num">04</span>
+          <div class="dif-content">
+            <h4>Dedicação personalizada</h4>
+            <p>Cada família recebe atenção exclusiva. Nenhum cliente é um número — acompanhamos de perto cada momento da sua trajetória patrimonial.</p>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── CTA FINAL ─── -->
+<!-- ============================================
+     CTA FINAL
+============================================ -->
 <section id="cta-final">
-  <div class="cta-final-inner">
-    <span class="section-label light" style="text-align:center; display:block; margin-bottom:2rem;">Dê o próximo passo</span>
-    <h2 class="cta-final-headline">
-      Organize seu patrimônio<br>
-      com quem entende<br>
-      <em>a complexidade dele.</em>
-    </h2>
-    <p class="cta-final-sub">
-      Uma conversa sem compromisso para entender onde você está e como podemos estruturar o próximo capítulo juntos.
-    </p>
-    <div class="cta-final-btns">
-      <a href="https://wa.me/5511989667904" class="btn-primary">
-        Agende uma conversa
-      </a>
-      <a href="mailto:teste@teteteteste.com" class="btn-secondary">
-        Enviar um e-mail
-      </a>
+
+  <div class="cta-geo">
+    <svg viewBox="0 0 500 700" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="200" r="300" fill="none" stroke="rgba(13,122,95,0.1)" stroke-width="1.5"/>
+      <circle cx="400" cy="200" r="200" fill="none" stroke="rgba(13,122,95,0.08)" stroke-width="1"/>
+      <circle cx="400" cy="200" r="100" fill="none" stroke="rgba(13,122,95,0.06)" stroke-width="1"/>
+      <polygon points="380,120 440,200 380,280 320,200" fill="none" stroke="rgba(78,207,176,0.12)" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="cta-inner">
+    <div class="cta-left">
+      <p class="section-label">——— Próximo passo</p>
+      <h2 class="cta-headline">
+        Dê o próximo <em>passo</em> para organizar seu patrimônio
+      </h2>
+      <p class="cta-sub">
+        Uma conversa sem compromisso. Vamos entender sua situação atual e mostrar como uma única estratégia de planejamento pode transformar a clareza sobre o seu futuro.
+      </p>
+      <div class="cta-actions">
+        <a href="https://wa.me/5511988887777" class="btn-wpp" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agende uma conversa
+        </a>
+        <a href="mailto:teste@teteteteste.com" class="btn-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Enviar e-mail
+        </a>
+      </div>
     </div>
 
-    <p class="cta-final-disclaimer">
-      teste integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
-    </p>
+    <div class="cta-right">
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-info">
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/5511988887777" target="_blank" rel="noopener">(11) 98888-7777</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-info">
+          <strong>E-mail</strong>
+          <a href="mailto:teste@teteteteste.com">teste@teteteteste.com</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="contact-info">
+          <strong>Atendimento</strong>
+          <span>Segunda a sexta, das 9h às 18h</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ─── FOOTER ─── -->
+<!-- ============================================
+     FOOTER
+============================================ -->
 <footer>
   <div class="footer-inner">
+
     <div class="footer-top">
+
       <div class="footer-brand">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90">
           <defs>
             <linearGradient id="grad1footer" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style="stop-color:#0D7A5F;stop-opacity:1" />
-              <stop offset="100%" style="stop-color:#0A5C47;stop-opacity:1" />
+              <stop offset="0%" style="stop-color:#4ecfb0;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#0D7A5F;stop-opacity:1" />
             </linearGradient>
           </defs>
           <g transform="translate(12, 10)">
@@ -1542,60 +1381,8 @@
             <line x1="22" y1="20" x2="34" y2="38" stroke="url(#grad1footer)" stroke-width="2.5" stroke-linecap="round"/>
             <line x1="46" y1="20" x2="34" y2="38" stroke="url(#grad1footer)" stroke-width="2.5" stroke-linecap="round"/>
             <line x1="22" y1="20" x2="46" y2="20" stroke="url(#grad1footer)" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="34" cy="38" r="2.2" fill="#0D7A5F"/>
+            <circle cx="34" cy="38" r="2.2" fill="#4ecfb0"/>
           </g>
-          <text x="82" y="43" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="rgba(255,255,255,0.85)" dominant-baseline="middle">teste</text>
-          <rect x="82" y="74" width="48" height="1.5" rx="1" fill="rgba(255,255,255,0.15)"/>
-        </svg>
-        <p class="footer-brand-desc">
-          Multi Family Office Independente. Planejamento patrimonial para famílias que pensam além das fronteiras.
-        </p>
-      </div>
-
-      <div>
-        <div class="footer-col-title">Navegação</div>
-        <ul class="footer-links">
-          <li><a href="#especialidades">Especialidades</a></li>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#approach">Abordagem</a></li>
-          <li><a href="#cta-final">Contato</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title">Especialidades</div>
-        <ul class="footer-links">
-          <li><a href="#especialidades">Internacional / Offshore</a></li>
-          <li><a href="#especialidades">Private Equity</a></li>
-          <li><a href="#especialidades">Prevenção a Fraudes</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-col-title">Contato</div>
-        <div class="footer-contact-item">
-          <span>WhatsApp</span>
-          <a href="https://wa.me/5511989667904">(11) 98966-7904</a>
-        </div>
-        <div class="footer-contact-item">
-          <span>E-mail</span>
-          <a href="mailto:teste@teteteteste.com">teste@teteteteste.com</a>
-        </div>
-        <div class="footer-contact-item">
-          <span>Vínculo</span>
-          <span>AWT Independence S.A.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p class="footer-disclaimer">
-        teste integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM. As informações contidas neste site têm caráter exclusivamente informativo e não constituem oferta ou recomendação de qualquer natureza.
-      </p>
-      <span class="footer-copy">© 2025 teste</span>
-    </div>
-  </div>
-</footer>
-
-</body>
-</html>
+          <text x="82" y="43" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#ffffff" dominant-baseline="middle">teste</text>
+          <text x="84" y="65" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="400" letter-spacing="3.5" fill="rgba(255,255,255,0.4)" dominant-baseline="middle"></text>
+          <rect x="82" y="74" width="48" height="
