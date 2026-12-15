@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lauria Teste Wealth — Planejamento Patrimonial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --green: #0D7A5F;
+    --green-dark: #0A5C47;
+    --green-deeper: #083d30;
+    --hero-bg: #0a1f1a;
+    --hero-bg2: #0d2a22;
+    --white: #ffffff;
+    --off-white: #f7f9f8;
+    --light-gray: #f2f4f3;
+    --text-dark: #111b17;
+    --text-mid: #2e4039;
+    --text-muted: #5a7068;
+    --border: #d4dedd;
+    --gold: #c9a96e;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-logo svg {
+    width: 220px;
+    height: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.78);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links a:hover {
+    color: var(--white);
+  }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--white) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--green-dark) !important;
+    color: var(--white) !important;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, var(--hero-bg) 0%, var(--hero-bg2) 60%, #0f3328 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+
+  .hero-geo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-label::before {
+    content: "——— ";
+    color: var(--green);
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.18;
+    margin-bottom: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: #7dd4be;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 2.6rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--green);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border: 2px solid var(--green);
+  }
+
+  .btn-primary:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+
+  .btn-outline-white:hover {
+    border-color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-disclaimer {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 620px;
+    line-height: 1.65;
+  }
+
+  /* ─── TRUST BAR ─── */
+  #trust-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2.2rem 5%;
+  }
+
+  .trust-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    font-weight: 400;
+  }
+
+  .trust-check {
+    width: 22px;
+    height: 22px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .trust-check svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .trust-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+  }
+
+  /* ─── SECTION SHARED ─── */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::before {
+    content: "——— ";
+  }
+
+  .section-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .section-headline em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.75;
+  }
+
+  /* ─── ESPECIALIDADES ─── */
+  #especialidades {
+    background: var(--white);
+    padding: 6rem 5%;
+  }
+
+  .especialidades-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .especialidades-header {
+    margin-bottom: 3.5rem;
+    max-width: 540px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--green);
+    border-radius: 2px;
+    padding: 2.2rem 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.4rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.72;
+  }
+
+  /* ─── SOBRE ─── */
+  #sobre {
+    background: var(--light-gray);
+    padding: 6rem 5%;
+  }
+
+  .sobre-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .sobre-left {}
+
+  .sobre-body {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .sobre-valores {
+    margin-top: 2rem;
+  }
+
+  .valores-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  .valores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .valor-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  .valor-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sobre-right {
+    padding-top: 1rem;
+  }
+
+  .diferencial-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 2px;
+    padding: 2rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .diferencial-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .diferencial-label-sm {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+
+  .diferencial-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .diferencial-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.72;
+  }
+
+  /* ─── DIFERENCIAIS STRIPE ─── */
+  #diferenciais {
+    background: var(--white);
+    padding: 5rem 5%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .diferenciais-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .dif-item {
+    padding: 1.5rem 1rem 1.5rem 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .dif-item:last-child {
+    border-right: none;
+  }
+
+  .dif-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .dif-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CTA FINAL ─── */
+  #cta-final {
+    background: linear-gradient(145deg, var(--hero-bg) 0%, var(--hero-bg2) 100%);
+    padding: 7rem 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-geo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .cta-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7dd4be;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-label::before {
+    content: "——— ";
+  }
+
+  .cta-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.22;
+    margin-bottom: 1.2rem;
+  }
+
+  .cta-headline em {
+    font-style: italic;
+    color: #7dd4be;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-green-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--green);
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    border-radius: 2px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border: 2px solid var(--green);
+  }
+
+  .btn-green-solid:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+  }
+
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    padding: 1rem 2.2rem;
+    border-radius: 2px;
+    font-size: 0.92rem;
+    font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+
+  .btn-outline-light:hover {
+    border-color: rgba(255,255,255,0.75);
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #07120e;
+    color: rgba(255,255,255,0.65);
+    padding: 4rem 5% 2.5rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 3.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand svg {
+    width: 180px;
+    height: auto;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-brand svg text {
+    fill: rgba(255,255,255,0.85);
+  }
+
+  .footer-brand svg text:last-of-type {
+    fill: rgba(255,255,255,0.5);
+  }
+
+  .footer-brand svg line:last-of-type {
+    stroke: rgba(255,255,255,0.2);
+  }
+
+  .footer-desc {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.5);
+    max-width: 300px;
+  }
+
+  .footer-col-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--white);
+  }
+
+  .footer-contact-item {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-contact-item a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+  }
+
+  .footer-contact-item a:hover {
+    color: var(--white);
+  }
+
+  .footer-bottom {
+    padding-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .footer-disclaimer {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.72;
+    max-width: 900px;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 900px) {
+    nav {
+      padding: 1.2rem 5%;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .hero-content {
+      max-width: 100%;
+      padding-top: 7rem;
+    }
+
+    .hero-geo {
+      display: none;
+    }
+
+    .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .sobre-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .diferenciais-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .dif-item {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    .dif-item:last-child {
+      border-bottom: none;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .trust-inner {
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .trust-divider {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #hero {
+      padding: 0 6%;
+    }
+
+    .hero-headline {
+      font-size: 2.1rem;
+    }
+
+    .cta-headline {
+      font-size: 1.9rem;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cta-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-outline-white,
+    .btn-green-solid,
+    .btn-outline-light {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .diferenciais-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .valores-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<header>
+  <nav aria-label="Navegação principal">
+    <div class="nav-logo">
+      <a href="#hero" aria-label="Lauria Teste Wealth — página inicial">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="220" height="62" role="img" aria-label="Logo Lauria Teste Wealth">
+          <defs>
+            <linearGradient id="iconGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#4dc9a8;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#2eab88;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(12, 10)">
+            <polygon points="34,4 62,52 6,52" fill="none" stroke="url(#iconGradNav)" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="34,18 50,46 18,46" fill="url(#iconGradNav)" opacity="0.25"/>
+            <line x1="34" y1="52" x2="34" y2="62" stroke="url(#iconGradNav)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="22" y1="62" x2="46" y2="62" stroke="url(#iconGradNav)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="34" cy="4" r="3" fill="#4dc9a8"/>
+          </g>
+          <text x="90" y="48" font-family="Arial, Montserrat, sans-serif" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="1.5">Lauria</text>
+          <text x="91" y="68" font-family="Arial, Montserrat, sans-serif" font-size="13.5" font-weight="400" fill="rgba(255,255,255,0.55)" letter-spacing="4">TESTE WEALTH</text>
+          <line x1="90" y1="54" x2="305" y2="54" stroke="rgba(255,255,255,0.25)" stroke-width="0.7"/>
+        </svg>
+      </a>
+    </div>
+    <ul class="nav-links" role="list">
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="https://wa.me/5511987774464" target="_blank" rel="noopener" class="nav-cta">Agende uma conversa</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ─── HERO ─── -->
+<section id="hero" aria-labelledby="hero-headline">
+
+  <!-- Geometric decoration -->
+  <svg class="hero-geo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <polygon points="600,0 600,900 100,900 350,0" fill="rgba(13,122,95,0.07)"/>
+    <polygon points="600,0 600,600 300,600 500,0" fill="rgba(13,122,95,0.05)"/>
+    <line x1="350" y1="0" x2="100" y2="900" stroke="rgba(13,122,95,0.15)" stroke-width="1"/>
+    <line x1="500" y1="0" x2="300" y2="600" stroke="rgba(13,122,95,0.1)" stroke-width="1"/>
+    <circle cx="450" cy="200" r="120" fill="none" stroke="rgba(13,122,95,0.08)" stroke-width="1"/>
+    <circle cx="450" cy="200" r="80" fill="none" stroke="rgba(13,122,95,0.06)" stroke-width="1"/>
+    <polygon points="450,120 530,260 370,260" fill="none" stroke="rgba(13,122,95,0.18)" stroke-width="1.5"/>
+    <polygon points="450,148 510,248 390,248" fill="rgba(13,122,95,0.06)"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-label">Planejamento Patrimonial</p>
+    <h1 class="hero-headline" id="hero-headline">
+      Cuidando do seu<br>
+      patrimônio com<br>
+      <em>estratégia e propósito</em>
+    </h1>
+    <p class="hero-sub">
+      Para empresários e famílias que buscam estruturar, organizar e construir seu patrimônio com uma única estratégia de planejamento — clara, independente e personalizada.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511987774464" target="_blank" rel="noopener" class="btn-primary" aria-label="Conversar pelo WhatsApp sobre planejamento patrimonial">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Converse sobre seu planejamento
+      </a>
+      <a href="#especialidades" class="btn-outline-white">
+        Conheça as especialidades
+      </a>
+    </div>
+
+    <div class="hero-disclaimer" role="note" aria-label="Informação regulatória">
+      Lauria Teste Wealth integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ─── -->
+<section id="trust-bar" aria-label="Destaques institucionais">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-check" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 6L5 9L10 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>Mais de 15 anos de mercado</span>
+    </div>
+    <div class="trust-divider" aria-hidden="true"></div>
+    <div class="trust-item">
+      <div class="trust-check" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 6L5 9L10 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>100% independente — sem conflito de interesses</span>
+    </div>
+    <div class="trust-divider" aria-hidden="true"></div>
+    <div class="trust-item">
+      <div class="trust-check" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 6L5 9L10 3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span>Uma única estratégia de planejamento para cada família</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ESPECIALIDADES ─── -->
+<section id="especialidades" aria-labelledby="especialidades-title">
+  <div class="especialidades-inner">
+    <div class="especialidades-header">
+      <p class="section-label">Especialidades</p>
+      <h2 class="section-headline" id="especialidades-title">
+        Estruture cada dimensão<br>do seu <em>patrimônio</em>
+      </h2>
+      <p class="section-intro">
+        Planejamos, organizamos e acompanhamos as principais frentes do seu patrimônio — com foco no longo prazo e em resultados concretos para empresários e famílias.
+      </p>
+    </div>
+
+    <div class="cards-grid" role="list">
+
+      <!-- Card 1: Previdência -->
+      <article class="card" role="listitem" aria-labelledby="card-prev-title">
+        <svg class="card-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" stroke="#0D7A5F" stroke-width="1.8"/>
+          <path d="M22 10V22L28 28" stroke="#0D7A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="22" r="2.5" fill="#0D7A5F"/>
+        </svg>
+        <h3 class="card-title" id="card-prev-title">Previdência</h3>
+        <p class="card-desc">
+          Planejamos sua previdência de forma estruturada, construindo um plano personalizado que respeita sua visão de futuro, sua fase de vida e os objetivos da sua família.
+        </p>
+      </article>
+
+      <!-- Card 2: Renda Fixa -->
+      <article class="card" role="listitem" aria-labelledby="card-rf-title">
+        <svg class="card-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="28" width="6" height="12" fill="#0D7A5F" opacity="0.4" rx="1"/>
+          <rect x="13" y="20" width="6" height="20" fill="#0D7A5F" opacity="0.6" rx="1"/>
+          <rect x="22" y="14" width="6" height="26" fill="#0D7A5F" opacity="0.8" rx="1"/>
+          <rect x="31" y="8" width="6" height="32" fill="#0D7A5F" rx="1"/>
+          <line x1="4" y1="38" x2="40" y2="38" stroke="#0D7A5F" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="card-title" id="card-rf-title">Renda Fixa</h3>
+        <p class="card-desc">
+          Mapeamos e consolidamos as oportunidades de renda fixa adequadas ao seu perfil, organizando seu portfólio com critério técnico, liquidez planejada e segurança jurídica.
+        </p>
+      </article>
+
+      <!-- Card 3: Sucessório / Holding -->
+      <article class="card" role="listitem" aria-labelledby="card-suc-title">
+        <svg class="card-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="16" y="4" width="12" height="10" rx="2" stroke="#0D7A5F" stroke-width="1.8"/>
+          <rect x="4" y="28" width="12" height="10" rx="2" stroke="#0D7A5F" stroke-width="1.8"/>
+          <rect x="28" y="28" width="12" height="10" rx="2" stroke="#0D7A5F" stroke-width="1.8"/>
+          <line x1="22" y1="14" x2="22" y2="22" stroke="#0D7A5F" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="22" y1="22" x2="10" y2="28" stroke="#0D7A5F" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="22" y1="22" x2="34" y2="28" stroke="#0D7A5F" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <h3 class="card-title" id="card-suc-title">Sucessório &amp; Holding</h3>
+        <p class="card-desc">
+          Estruturamos o planejamento sucessório e a criação de holdings familiares, simplificando a transferência patrimonial e conectando as gerações com segurança e eficiência fiscal.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOBRE ─── -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="sobre-inner">
+    <div class="sobre-left">
+      <p class="section-label">Sobre nós</p>
+      <h2 class="section-headline" id="sobre-title">
+        Referência em<br><em>wealth</em> para quem<br>construiu com esforço
+      </h2>
+      <p class="sobre-body">
+        A Lauria Teste Wealth nasceu da convicção de que empresários e famílias merecem um parceiro dedicado exclusivamente ao seu planejamento — sem agenda oculta, sem produto empurrado.
+      </p>
+      <p class="sobre-body" style="margin-top:0;">
+        Nossa missão é construir uma estratégia sólida de planejamento patrimonial para cada cliente, com presença constante, visão de longo prazo e cuidado em cada decisão.
+      </p>
+
+      <div class="sobre-valores">
+        <p class="valores-label">——— Nossos valores</p>
+        <div class="valores-grid" role="list">
+          <div class="valor-item" role="listitem"><span class="valor-dot" aria-hidden="true"></span>Confiança</div>
+          <div class="valor-item" role="listitem"><span class="valor-dot" aria-hidden="true"></span>Responsabilidade</div>
+          <div class="valor-item" role="listitem"><span class="valor-dot" aria-hidden="true"></span>Experiência</div>
+          <div class="valor-item" role="listitem"><span class="valor-dot" aria-hidden="true"></span>Cuidado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sobre-right">
+      <div class="diferencial-block">
+        <p class="diferencial-label-sm">——— Visão</p>
+        <h3 class="diferencial-title">Ser referência em wealth</h3>
+        <p class="diferencial-desc">
+          Queremos ser o escritório de referência para famílias e empresários que buscam clareza, organização e solidez no planejamento do seu patrimônio no Brasil.
+        </p>
+      </div>
+
+      <div class="diferencial-block">
+        <p class="diferencial-label-sm">——— Missão</p>
+        <h3 class="diferencial-title">Estratégia em construção de patrimônio</h3>
+        <p class="diferencial-desc">
+          Construir, junto ao cliente, uma estratégia de planejamento patrimonial que seja viva, revisada constantemente e alinhada a cada momento da vida.
+        </p>
+      </div>
+
+      <div class="diferencial-block">
+        <p class="diferencial-label-sm">——— Independência</p>
+        <h3 class="diferencial-title">Zero conflito de interesses</h3>
+        <p class="diferencial-desc">
+          Somos independentes de bancos e corretoras. Nossa única lealdade é com o planejamento do seu patrimônio — não com produtos financeiros.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DIFERENCIAIS ─── -->
+<section id="diferenciais" aria-labelledby="diferenciais-title">
+  <div class="diferenciais-inner" role="list">
+    <div class="dif-item" role="listitem">
+      <div class="dif-number">15+</div>
+      <p class="dif-text">Anos de experiência no mercado de planejamento patrimonial</p>
+    </div>
+    <div class="dif-item" role="listitem">
+      <div class="dif-number">100%</div>
+      <p class="dif-text">Independente — sem vínculo com bancos ou corretoras</p>
+    </div>
+    <div class="dif-item" role="listitem">
+      <div class="dif-number">1</div>
+      <p class="dif-text">Uma única estratégia de planejamento, construída para você</p>
+    </div>
+    <div class="dif-item" role="listitem">
+      <div class="dif-number">3</div>
+      <p class="dif-text">Especialidades integradas: Previdência, Renda Fixa e Sucessório</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─── -->
+<section id="cta-final" aria-labelledby="cta-title">
+
+  <!-- Background geometry -->
+  <div class="cta-geo" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <circle cx="10%" cy="50%" r="200" fill="none" stroke="rgba(13,122,95,0.12)" stroke-width="1"/>
+      <circle cx="90%" cy="50%" r="160" fill="none" stroke="rgba(13,122,95,0.1)" stroke-width="1"/>
+      <line x1="0" y1="100%" x2="100%" y2="0" stroke="rgba(13,122,95,0.07)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="cta-inner">
+    <p class="cta-label">Próximo passo</p>
+    <h2 class="cta-headline" id="cta-title">
+      Organize seu patrimônio<br>com quem <em>realmente cuida</em>
+    </h2>
+    <p class="cta-sub">
+      Uma conversa sem compromisso para entendermos o seu momento, mapearmos seus objetivos e apresentarmos como podemos estruturar o seu planejamento patrimonial.
+    </p>
+    <div class="cta-actions">
+      <a href="https://wa.me/5511987774464" target="_blank" rel="noopener" class="btn-green-solid" aria-label="Iniciar conversa pelo WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agende uma conversa
+      </a>
+      <a href="mailto:francateste@gmail.com" class="btn-outline-light" aria-label="Enviar e-mail para Lauria Teste Wealth">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Enviar e-mail
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="180" height="51" role="img" aria-label="Logo Lauria Teste Wealth">
+          <defs>
+            <linearGradient id="iconGradFt" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0D7A5F;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#0A5C47;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(12, 10)">
+            <polygon points="34,4 62,52 6,52" fill="none" stroke="url(#iconGradFt)" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="34,18 50,46 18,46" fill="url(#iconGradFt)" opacity="0.18"/>
+            <line x1="34" y1="52" x2="34" y2="62" stroke="url(#iconGradFt)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="22" y1="62" x2="46" y2="62" stroke="url(#iconGradFt)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="34" cy="4" r="3" fill="#0D7A5F"/>
+          </g>
+          <text x="90" y="48" font-family="Arial, Montserrat, sans-serif" font-size="34" font-weight="700" fill="rgba(255,255,255,0.88)" letter-spacing="1.5">Lauria</text>
+          <text x="91" y="68" font-family="Arial, Montserrat, sans-serif" font-size="13.5" font-weight="400" fill="rgba(255,255,255,0.4)" letter-spacing="4">TESTE WEALTH</text>
+          <line x1="90" y1="54" x2="305" y2="54" stroke="rgba(255,255,255,0.15)" stroke-width="0.7"/>
+        </svg>
+        <p class="footer-desc">
+          Planejamento patrimonial para empresários e famílias. Independente, transparente e focado no que realmente importa: construir o seu futuro.
+        </p>
+      </div>
+
+      <!-- Nav links -->
+      <div>
+        <p class="footer-col-title">Navegação</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#cta-final">Contato</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="footer-col-title">Contato</p>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <a href="https://wa.me/5511987774464" target="_blank" rel="noopener">(11) 98777-4464</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:francateste@gmail.com">francateste@gmail.com</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Disclaimer + copyright -->
+    <div class="footer-bottom">
+      <p class="footer-disclaimer" role="note" aria-label="Informação regulatória de compliance">
+        <strong style="color:rgba(255,255,255,0.6);font-weight:500;">Informação regulatória:</strong> Lauria Teste Wealth integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
+      </p>
+      <p class="footer-copy">
+        &copy; 2025 Lauria Teste Wealth. Todos os direitos reservados.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
