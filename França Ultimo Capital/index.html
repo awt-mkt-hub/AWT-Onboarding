@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>França Ultimo Capital — Planejamento Patrimonial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0F1B3D;
+    --navy-light: #1a2f4a;
+    --gold: #c9a96e;
+    --white: #ffffff;
+    --off-white: #f8f9fb;
+    --light-gray: #f4f5f7;
+    --text-dark: #111827;
+    --text-mid: #374151;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-logo svg {
+    width: 200px;
+    height: auto;
+  }
+
+  .nav-logo svg text {
+    fill: #ffffff !important;
+  }
+
+  .nav-logo svg polygon,
+  .nav-logo svg line,
+  .nav-logo svg rect {
+    stroke: #c9a96e !important;
+  }
+
+  .nav-logo svg polygon[fill="#0F1B3D"] {
+    fill: rgba(201, 169, 110, 0.2) !important;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid transparent;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    border-bottom-color: transparent !important;
+  }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #060e1f 0%, #0a1628 45%, #0f2040 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-geo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-geo svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.75rem;
+    display: block;
+  }
+
+  .section-label-dark {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    display: block;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.18;
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    border: 2px solid var(--gold);
+  }
+
+  .btn-primary:hover {
+    background: #b8945a;
+    border-color: #b8945a;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-disclaimer {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    max-width: 680px;
+    line-height: 1.65;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ─── TRUST BAR ─── */
+  #trust-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2.25rem 2rem;
+  }
+
+  .trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .trust-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--navy-mid);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .trust-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trust-text {
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .trust-text span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .trust-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--border);
+  }
+
+  /* ─── ESPECIALIDADES ─── */
+  #especialidades {
+    background: var(--white);
+    padding: 6rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 600;
+    color: var(--navy-mid);
+    line-height: 1.2;
+    max-width: 540px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-top: 1rem;
+    font-weight: 300;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2.25rem 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border-top: 3px solid transparent;
+  }
+
+  .card:hover {
+    border-top-color: var(--gold);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .card-num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-icon svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--navy-mid);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.72;
+    font-weight: 300;
+  }
+
+  .card-items {
+    list-style: none;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .card-items li {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 400;
+  }
+
+  .card-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ─── SOBRE ─── */
+  #sobre {
+    background: var(--off-white);
+    padding: 6rem 2rem;
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .sobre-left {}
+
+  .sobre-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sobre-text {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-top: 1.5rem;
+  }
+
+  .sobre-text strong {
+    color: var(--navy-mid);
+    font-weight: 600;
+  }
+
+  .sobre-accent {
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 2rem;
+  }
+
+  .valor-block {
+    padding: 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .valor-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin-bottom: 0.5rem;
+  }
+
+  .valor-text {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .sobre-stat-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .sobre-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sobre-stat-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy-mid);
+    line-height: 1;
+  }
+
+  .sobre-stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .sobre-stat-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+  }
+
+  /* ─── PILARES ─── */
+  #pilares {
+    background: var(--white);
+    padding: 6rem 2rem;
+  }
+
+  .pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .pilar-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .pilar-item:last-child {
+    border-right: none;
+  }
+
+  .pilar-icon-wrap {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1.25rem;
+    background: var(--off-white);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pilar-icon-wrap svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--navy-mid);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pilar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin-bottom: 0.6rem;
+  }
+
+  .pilar-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ─── CTA FINAL ─── */
+  #cta-final {
+    background: linear-gradient(145deg, #060e1f 0%, #0a1628 50%, #0f2040 100%);
+    padding: 7rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-geo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .cta-headline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .cta-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 420px;
+  }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .btn-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 2px solid var(--gold);
+  }
+
+  .btn-whatsapp:hover {
+    background: #b8945a;
+    border-color: #b8945a;
+  }
+
+  .btn-whatsapp svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .btn-email {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 1rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .btn-email:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: var(--white);
+  }
+
+  .btn-email svg {
+    width: 18px;
+    height: 18px;
+    stroke: rgba(255,255,255,0.7);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cta-note {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060e1f;
+    padding: 4rem 2rem 2rem;
+    border-top: 1px solid rgba(201,169,110,0.2);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+
+  .footer-brand svg text {
+    fill: #ffffff !important;
+  }
+
+  .footer-brand svg polygon,
+  .footer-brand svg line {
+    stroke: var(--gold) !important;
+  }
+
+  .footer-brand svg polygon[fill="#0F1B3D"] {
+    fill: rgba(201,169,110,0.15) !important;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.65;
+    margin-top: 1.25rem;
+    font-weight: 300;
+  }
+
+  .footer-col-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 300;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold);
+  }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-contact-item svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .footer-contact-item a,
+  .footer-contact-item span {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.83rem;
+    text-decoration: none;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .footer-contact-item a:hover {
+    color: var(--gold);
+  }
+
+  .footer-disclaimer {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem;
+    border-radius: 0 2px 2px 0;
+    margin-bottom: 2rem;
+  }
+
+  .footer-disclaimer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.72;
+    font-weight: 300;
+  }
+
+  .footer-disclaimer strong {
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  .footer-awt {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+    text-align: right;
+  }
+
+  .footer-awt strong {
+    color: rgba(201,169,110,0.6);
+    font-weight: 500;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .cards-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pilares-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pilar-item:nth-child(2) {
+      border-right: none;
+    }
+
+    .pilar-item:nth-child(3) {
+      border-top: 1px solid var(--border);
+    }
+
+    .pilar-item:nth-child(4) {
+      border-top: 1px solid var(--border);
+      border-right: none;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .cta-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+    }
+
+    .nav-hamburger {
+      display: flex;
+    }
+
+    .hero-geo {
+      width: 100%;
+      height: 50%;
+      bottom: 0;
+      top: auto;
+    }
+
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sobre-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .pilares-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pilar-item {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pilar-item:last-child {
+      border-bottom: none;
+    }
+
+    .pilar-item:nth-child(2) {
+      border-right: none;
+    }
+
+    .pilar-item:nth-child(3) {
+      border-top: none;
+    }
+
+    .pilar-item:nth-child(4) {
+      border-top: none;
+      border-right: none;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-awt {
+      text-align: left;
+    }
+
+    .trust-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .trust-divider {
+      width: 48px;
+      height: 1px;
+    }
+
+    .hero-ctas {
+      flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      text-align: center;
+    }
+
+    .sobre-stat-row {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 480px) {
+    nav {
+      padding: 1rem 1.25rem;
+    }
+
+    .nav-logo svg {
+      width: 160px;
+    }
+
+    #hero,
+    #especialidades,
+    #sobre,
+    #pilares,
+    #cta-final {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    footer {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav>
+  <div class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="220" height="62">
+      <defs>
+        <linearGradient id="iconGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#c9a96e;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#a07840;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(12, 10)">
+        <polygon points="34,0 58,20 34,68 10,20" fill="none" stroke="#c9a96e" stroke-width="2.5"/>
+        <polygon points="34,12 50,24 34,56 18,24" fill="#c9a96e" opacity="0.18"/>
+        <line x1="34" y1="8" x2="34" y2="60" stroke="#c9a96e" stroke-width="2"/>
+        <line x1="17" y1="34" x2="51" y2="34" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+        <polygon points="34,8 50,24 34,34 18,24" fill="#c9a96e" opacity="0.1"/>
+      </g>
+      <line x1="82" y1="18" x2="82" y2="72" stroke="#c9a96e" stroke-width="1" opacity="0.3"/>
+      <text x="96" y="52" font-family="Montserrat, Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="1.5">França</text>
+      <text x="97" y="68" font-family="Montserrat, Arial, sans-serif" font-size="11" font-weight="400" fill="#ffffff" letter-spacing="4" opacity="0.65">ULTIMO CAPITAL</text>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#pilares">Nosso Método</a></li>
+    <li><a href="https://wa.me/5511989919193" class="nav-cta">Agende uma conversa</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+
+  <!-- Geometric background decoration -->
+  <div class="hero-geo" aria-hidden="true">
+    <svg viewBox="0 0 700 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <!-- Large diamond -->
+      <polygon points="500,80 680,280 500,680 320,280" fill="none" stroke="rgba(201,169,110,0.08)" stroke-width="1.5"/>
+      <!-- Medium diamond -->
+      <polygon points="500,160 620,290 500,580 380,290" fill="none" stroke="rgba(201,169,110,0.06)" stroke-width="1"/>
+      <!-- Small diamond -->
+      <polygon points="500,240 570,300 500,460 430,300" fill="rgba(201,169,110,0.04)" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <!-- Horizontal lines -->
+      <line x1="300" y1="280" x2="700" y2="280" stroke="rgba(201,169,110,0.05)" stroke-width="1"/>
+      <line x1="280" y1="380" x2="720" y2="380" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+      <!-- Vertical accent -->
+      <line x1="500" y1="0" x2="500" y2="800" stroke="rgba(201,169,110,0.04)" stroke-width="1"/>
+      <!-- Dot cluster -->
+      <circle cx="500" cy="80" r="3" fill="rgba(201,169,110,0.25)"/>
+      <circle cx="680" cy="280" r="2" fill="rgba(201,169,110,0.2)"/>
+      <circle cx="320" cy="280" r="2" fill="rgba(201,169,110,0.2)"/>
+      <circle cx="500" cy="680" r="3" fill="rgba(201,169,110,0.15)"/>
+      <!-- Corner element -->
+      <polygon points="620,100 700,140 660,200" fill="none" stroke="rgba(201,169,110,0.07)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <span class="section-label">——— PLANEJAMENTO PATRIMONIAL</span>
+    <h1 class="hero-headline">
+      Estruture seu patrimônio com<br>
+      <em>clareza, estratégia</em><br>
+      e independência
+    </h1>
+    <p class="hero-sub">
+      Uma única estratégia de planejamento para famílias e empresários que buscam organizar, proteger e perpetuar o que construíram.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5511989919193" class="btn-primary">
+        Converse sobre seu planejamento
+      </a>
+      <a href="#especialidades" class="btn-outline">
+        Conheça as especialidades
+      </a>
+    </div>
+
+    <p class="hero-disclaimer">
+      França Ultimo Capital integra o ecossistema AWT Group por meio do vínculo de seus profissionais com a AWT Independence S.A. A gestão profissional de carteiras é realizada pela AWT Consultoria e Administração de Valores Mobiliários Ltda., CNPJ 35.137.445/0001-00, registrada perante a CVM.
+    </p>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ─── -->
+<section id="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="trust-text">
+        Independência total
+        <span>Zero conflito de interesses</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="trust-text">
+        Mais de 10 anos
+        <span>Experiência consolidada no mercado</span>
+      </div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="trust-text">
+        Multi Family Office
+        <span>Atendimento exclusivo e personalizado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ESPECIALIDADES ─── -->
+<section id="especialidades">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label-dark">——— ESPECIALIDADES</span>
+      <h2 class="section-title">
+        Uma única estratégia,<br>
+        <em>três pilares</em> de atuação
+      </h2>
+      <p class="section-desc">
+        Organizamos o patrimônio das famílias que atendemos com profundidade técnica e visão de longo prazo — integrando planejamento sucessório, previdenciário e internacional.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <span class="card-num">01</span>
+        <div class="card-icon">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="32" height="28" rx="2"/>
+            <line x1="6" y1="16" x2="38" y2="16"/>
+            <line x1="14" y1="8" x2="14" y2="16"/>
+            <line x1="30" y1="8" x2="30" y2="16"/>
+            <line x1="14" y1="24" x2="22" y2="24"/>
+            <line x1="14" y1="30" x2="30" y2="30"/>
+            <circle cx="34" cy="24" r="4"/>
+            <line x1="37.8" y1="27.8" x2="40" y2="30"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Sucessório & Holding</h3>
+        <p class="card-text">
+          Planejamos a continuidade do seu patrimônio entre gerações com estruturas jurídicas sólidas, eficiência tributária e governança familiar bem definida.
+        </p>
+        <ul class="card-items">
+          <li>Estruturação de holdings patrimoniais</li>
+          <li>Planejamento sucessório familiar</li>
+          <li>Governança e acordos de sócios</li>
+          <li>Mapeamento de exposição fiscal</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <span class="card-num">02</span>
+        <div class="card-icon">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 6 L38 14 L38 24 C38 32 30 38 22 40 C14 38 6 32 6 24 L6 14 Z"/>
+            <polyline points="15,22 20,27 29,18"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Previdência</h3>
+        <p class="card-text">
+          Construímos estratégias previdenciárias alinhadas ao seu momento de vida — com foco em eficiência fiscal, independência financeira e proteção da família.
+        </p>
+        <ul class="card-items">
+          <li>PGBL e VGBL estratégico</li>
+          <li>Previdência corporativa</li>
+          <li>Planejamento de aposentadoria</li>
+          <li>Proteção de renda no longo prazo</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <span class="card-num">03</span>
+        <div class="card-icon">
+          <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="16"/>
+            <line x1="22" y1="6" x2="22" y2="38"/>
+            <line x1="6" y1="22" x2="38" y2="22"/>
+            <ellipse cx="22" cy="22" rx="8" ry="16"/>
+          </svg>
+        </div>
+        <h3 class="card-title">Internacional & Offshore</h3>
+        <p class="card-text">
+          Estruturamos o patrimônio em diferentes jurisdições para famílias com ativos, operações ou residência fora do Brasil — com conformidade regulatória completa.
+        </p>
+        <ul class="card-items">
+          <li>Estruturas offshore e trusts</li>
+          <li>Conformidade cambial e fiscal</li>
+          <li>Planejamento para não-residentes</li>
+          <li>Consolidação patrimonial global</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── SOBRE ─── -->
+<section id="sobre">
+  <div class="section-inner">
+    <div class="sobre-grid">
+      <div class="sobre-left">
+        <span class="section-label-dark">——— SOBRE NÓS</span>
+        <h2 class="section-title">
+          Referência em<br>
+          <em>Wealth</em> para famílias<br>
+          e empresários
+        </h2>
+        <p class="sobre-text">
+          A <strong>França Ultimo Capital</strong> nasceu do compromisso de simplificar a complexidade patrimonial para quem construiu muito e quer proteger cada detalhe do que conquistou.
+        </p>
+        <p class="sobre-text">
+          Com mais de <strong>10 anos de experiência</strong> no mercado, atuamos ao lado de famílias e empresários para organizar, planejar e acompanhar todo o ciclo do patrimônio — da estruturação até a sucessão.
+        </p>
+        <span class="sobre-accent"></span>
+
+        <div class="sobre-stat-row">
+          <div class="sobre-stat">
+            <span class="sobre-stat-num">10+</span>
+            <span class="sobre-stat-label">Anos de mercado</span>
+          </div>
+          <div class="sobre-stat-divider"></div>
+          <div class="sobre-stat">
+            <span class="sobre-stat-num">3</span>
+            <span class="sobre-stat-label">Áreas de atuação</span>
+          </div>
+          <div class="sobre-stat-divider"></div>
+          <div class="sobre-stat">
+            <span class="sobre-stat-num">MFO</span>
+            <span class="sobre-stat-label">Multi Family Office</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sobre-right">
+        <div class="valor-block">
+          <h3 class="valor-title">Confiança</h3>
+          <p class="valor-text">
+            Cada decisão patrimonial é tomada com total transparência. Sem conflito de interesses, sem agenda oculta — apenas o alinhamento genuíno com os seus objetivos.
+          </p>
+        </div>
+        <div class="valor-block">
+          <h3 class="valor-title">Responsabilidade</h3>
+          <p class="valor-text">
+            Comprometemo-nos com resultados de longo prazo. Acompanhamos cada etapa com rigor técnico e cuidado humano, como parceiros do seu planejamento.
+          </p>
+        </div>
+        <div class="valor-block">
+          <h3 class="valor-title">Independência</h3>
+          <p class="valor-text">
+            Como Multi Family Office independente dentro do ecossistema AWT Group, nossa recomendação é sempre direcionada pelo que é melhor para a sua família.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MÉTODO / PILARES ─── -->
+<section id="pilares">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label-dark">——— NOSSO MÉTODO</span>
+      <h2 class="section-title">
+        Como <em>organizamos</em><br>
+        seu planejamento
+      </h2>
+    </div>
+    <div class="pilares-grid">
+      <div class="pilar-item">
+        <div class="pilar-icon-wrap">
+          <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="13" cy="13" r="10"/>
+            <line x1="13" y1="8" x2="13" y2="13"/>
+            <line x1="13" y1="13" x2="17" y2="16"/>
+          </svg>
+        </div>
+        <h3 class="pilar-title">Mapeamento</h3>
+        <p class="pilar-text">Mapeamos o patrimônio completo — ativos, passivos, estruturas e objetivos familiares.</p>
+      </div>
+      <div class="pilar-item">
+        <div class="pilar-icon-wrap">
+          <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="20" height="20" rx="2"/>
+            <line x1="8" y1="13" x2="18" y2="13"/>
+            <line x1="13" y1="8" x2="13" y2="18"/>
+          </svg>
+        </div>
+        <h3 class="pilar-title">Estruturação</h3>
+        <p class="pilar-text">Estruturamos uma estratégia personalizada integrando as três especialidades conforme o seu perfil.</p>
+      </div>
+      <div class="pilar-item">
+        <div class="pilar-icon-wrap">
+          <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="4,18 10,12 14,16 22,8"/>
+            <polyline points="17,8 22,8 22,13"/>
+          </svg>
+        </div>
+        <h3 class="pilar-title">Planejamento</h3>
+        <p class="pilar-text">Planejamos cada etapa com visão de longo prazo, eficiência fiscal e proteção familiar.</p>
+      </div>
+      <div class="pilar-item">
+        <div class="pilar-icon-wrap">
+          <svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 3 L23 8 L23 15 C23 20 18 23 13 24 C8 23 3 20 3 15 L3 8 Z"/>
+            <polyline points="9,13 12,16 18,10"/>
+          </svg>
+        </div>
+        <h3 class="pilar-title">Acompanhamento</h3>
+        <p class="pilar-text">Acompanhamos continuamente o planejamento — revisando, consolidando e adaptando às mudanças da vida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─── -->
+<section id="cta-final">
+  <!-- Geometric decoration -->
+  <svg class="cta-geo" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <polygon points="900,0 1200,180 900,480 600,180" fill="none" stroke="rgba(201,169,110,0.06)" stroke-width="1.5"/>
+    <polygon points="900,60 1140,190 900,420 660,190" fill="none" stroke="rgba(201,169,110,0.05)" stroke-width="1"/>
+    <line x1="600" y1="180" x2="1200" y2="180" stroke="rgba(201,169,110,0.04)" stroke-width="1"/>
+    <circle cx="900" cy="0" r="4" fill="rgba(201,169,110,0.2)"/>
+    <circle cx="1200" cy="180" r="3" fill="rgba(201,169,110,0.15)"/>
+    <circle cx="600" cy="180" r="3" fill="rgba(201,169,110,0.15)"/>
+    <circle cx="900" cy="480" r="4" fill="rgba(201,169,110,0.1)"/>
+  </svg>
+
+  <div class="cta-inner">
+    <div>
+      <span class="section-label">——— DÊ O PRÓXIMO PASSO</span>
+      <h2 class="cta-headline">
+        Organize seu patrimônio<br>
+        com quem cuida<br>
+        <em>de verdade</em>
+      </h2>
+      <p class="cta-sub">
+        Agende uma conversa com a equipe da França Ultimo Capital. Sem compromisso, sem pressa — apenas um diálogo honesto sobre o que faz sentido para você e sua família.
+      </p>
+    </div>
+    <div class="cta-right">
+      <a href="https://wa.me/5511989919193" class="btn-whatsapp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        Converse sobre seu planejamento
+      </a>
+      <a href="mailto:francateste@gmail.com" class="btn-email">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Enviar um e-mail
+      </a>
+      <span class="cta-note">Atendimento personalizado — sem scripts, sem pressão</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="200" height="56" style="margin-bottom:1rem;">
+          <g transform="translate(12, 10)">
+            <polygon points="34,0 58,20 34,68 10,20" fill="none" stroke="#c9a96e" stroke-width="2.5"/>
+            <polygon points="34,12 50,24 34,56 18,24" fill="#c9a96e" opacity="0.18"/>
+            <line x1="34" y1="8" x2="34" y2="60" stroke="#c9a96e" stroke-width="2"/>
+            <line x1="17" y1="34" x2="51" y2="34" stroke="#c9a96e" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="34,8 50,24 34,34 18,24" fill="#c9a96e" opacity="0.1"/>
+          </g>
+          <line x1="82" y1="18" x2="82" y2="72" stroke="#c9a96e" stroke-width="1" opacity="0.3"/>
+          <text x="96" y="52" font-family="Montserrat, Arial, sans-serif" font-size="32" font-weight="700" fill="#ffffff" letter-spacing="1.5">França</text>
+          <text x="97" y="68" font-family="Montserrat, Arial, sans-serif" font-size="11" font-weight="400" fill="#ffffff" letter-spacing="4" opacity="0.65">ULTIMO CAPITAL</text>
+        </svg>
+        <p class="footer-tagline">
+          Cuidando do seu patrimônio com responsabilidade, independência e visão de longo prazo.
+        </p>
+      </div>
+
+      <!-- Nav -->
+      <div>
+        <p class="footer-col-title">Navegação</p>
+        <ul class="footer-links">
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#pilares">Nosso método</a></li>
+          <li><a href="#cta-final">Contato</a></li>
+        </ul>
+      </div>
+
+      <!-- Areas -->
+      <div>
+        <p class="footer-col-title">Especialidades</p>
+        <ul class="footer-links">
+          <li><a href="#especialidades">Sucessório & Holding</a></li>
+          <li><a href="#especialidades">Previdência</a></li>
+          <li><a href="#especialidades">Internacional & Offshore</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="footer-col-title">Contato</p>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.84a19.72 19.72 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.03z"/>
+          </svg>
+          <a href="https://wa.me/5511989919193">(11) 98991-9193</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <a href="mailto:francateste@gmail.com">francateste@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>São Paulo — SP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
